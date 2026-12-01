@@ -8,8 +8,8 @@
 
 - 🧠 **Deep Log Understanding**: Utilizes a BERT-based model for advanced natural language understanding of logs.
 - 🗂️ **Error Classification**: Automatically categorizes logs into meaningful error types.
-- 🔁 **Self-Learning Engine**: Continuously retrains itself with historical logs to improve accuracy and adapt to evolving systems.
-- ⚙️ **Flexible Integration**: Easily integrates with CI/CD pipelines and monitoring systems for real-time insights.
+- 🔁 **Opt-in Retraining**: Fine-tune the model on newly analyzed logs to adapt to your system.
+- ⚙️ **Scriptable CLI**: Plain command-line tools with exit codes, easy to wire into CI/CD.
 
 ---
 
@@ -26,49 +26,73 @@
 
 1. Ingests raw error logs from various sources.
 2. Applies a fine-tuned BERT-based NLP model to interpret and understand log content.
-3. Classifies each log entry into predefined or dynamically learned error categories.
-4. Stores classifications and feedback for continual model refinement.
+3. Classifies each log entry into one of the error categories listed in `error_types.txt`.
+4. Optionally fine-tunes the model on new logs (`--retrain`).
 
 ---
 
 ## 🔄 Continual Learning
 
-The model continuously strengthens itself by:
+You can keep the model current by:
 
-- Detecting drifts and changes in log patterns over time.
-- Improving accuracy using evolving, domain-specific data.
-- Building resilience and adaptability for long-term deployment.
-- Incorporating feedback loops for supervised retraining.
+- Fine-tuning on new, domain-specific logs you choose (`--retrain`).
+- Reviewing those logs first: retraining on untrusted logs can poison the model.
 
 ---
 
 ## 📥 Installation
 
-1. Clone this repository:
+Requires Python 3.10+.
 
-   git clone https://github.com/yashdasari1/AI-LogAnalysis.git
-
-   cd ./AI-LogAnalysis
-
-3. Install dependencies:
-
-   pip install -r requirements.txt
-
-5. Configure your log sources and model parameters
+```bash
+git clone https://github.com/yashdasari1/AI-LogAnalysis.git
+cd AI-LogAnalysis
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
 ---
 
 ## 🧑‍💻 Usage
 
-- Run a script to initially train your model with exsting trained logs, (Run only once at first time)
+1. Train the model once on the sample logs (downloads `bert-base-uncased`, saves to `./trained_model`):
 
-  python Error_Classifier_Initial_Training.py
+   ```bash
+   python Error_Classifier_Initial_Training.py
+   ```
 
-- Execute the classification engine: (Enter the New log path manually for now in the code and Run)
+2. Classify a log file:
 
-  python Analyze_Logs_Errors.py
+   ```bash
+   python Analyze_Logs_Errors.py logs/test3.txt
+   ```
 
-- The model classifies the error and re-trains your model, Gets better for next one
+3. Optionally fine-tune the model on that log file (opt-in, see [SECURITY.md](SECURITY.md)):
+
+   ```bash
+   python Analyze_Logs_Errors.py logs/test3.txt --retrain
+   ```
+
+Run either script with `--help` for all options (`--model-dir`, `--epochs`, `--batch-size`, ...).
+
+### Log format and labels
+
+Lines must look like `2025-01-25 16:05:00 ERROR [Component] - ExceptionName: message`.
+The label is `ERROR_ExceptionName` or `WARNING_ExceptionName` and must be listed in
+[`error_types.txt`](error_types.txt). Lines with unlisted types are skipped with a warning.
+To learn a new type, add it to `error_types.txt` and train again from scratch: retraining
+cannot add new outputs to an existing model.
+
+---
+
+## 🧪 Development
+
+```bash
+pip install -r requirements-dev.txt
+ruff check . && pytest
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -80,7 +104,7 @@ This project is licensed under the [Apache License 2.0](LICENSE).
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please open issues or submit pull requests to help improve "LogSenseAI".
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ---
 

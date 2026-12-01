@@ -1,0 +1,28 @@
+# Models and training artifacts
+trained_model/
+trained_model_updated/
+.trained_model_*/
+temp_log_for_retraining.txt
+*.safetensors
+*.bin
+*.pt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

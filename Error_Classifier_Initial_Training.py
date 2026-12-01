@@ -1,234 +1,131 @@
-Copyright 2025 Your Yash Dasari
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2025 Yash Dasari
+"""Train or retrain the BERT error-log classifier."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
 
 import torch
-from torch.utils.data import Dataset, DataLoader
-from transformers import BertTokenizer, BertForSequenceClassification, AdamW
-from sklearn.model_selection import train_test_split
-import re
-import os
-import shutil
-from datetime import datetime
-import argparse
+from torch.utils.data import DataLoader, random_split
+from transformers import BertForSequenceClassification, BertTokenizer
 
-class ErrorDataset(Dataset):
-    def __init__(self, file_path, tokenizer, error_types_file, max_length=256):
-        self.data = []
-        self.labels = []
-        self.tokenizer = tokenizer
-        self.max_length = max_length
+from log_classifier import (
+    ERROR_TYPES_FILE,
+    MODEL_DIR,
+    build_labeled_dataset,
+    fit,
+    get_device,
+    load_model,
+    save_model,
+)
+from log_utils import load_error_types
 
-        #Load Error Types
-        with open(error_types_file, 'r') as f:
-            self.error_types = [line.strip() for line in f]
-        self.error_type_to_id = {error_type: i for i, error_type in enumerate(self.error_types)}
+DEFAULT_TRAIN_LOG = Path("logs/train.txt")
+DEFAULT_RETRAIN_LOG = Path("temp_log_for_retraining.txt")
+# Pinned commit of google-bert/bert-base-uncased: reproducible and safe from upstream changes.
+BASE_MODEL = "google-bert/bert-base-uncased"
+BASE_MODEL_REVISION = "86b5e0934494bd15c9632b12f734a8a67f723594"
 
-        with open(file_path, 'r', encoding='utf-8') as file:
-            for line in file:
-                if "ERROR" in line or "WARNING" in line:
-                    error_type = self.extract_error_type(line)
-                    if error_type in self.error_type_to_id:
-                        self.data.append(line.strip())
-                        self.labels.append(self.error_type_to_id[error_type])
 
-    def extract_error_type(self, line):
-        # Extract error type from the log line
-        match = re.search(r'(ERROR|WARNING) \[.*?\] - (\w+):', line)
-        if match:
-            return f"{match.group(1)}_{match.group(2)}"
-        return None
+def train_initial(model, tokenizer, log_file, error_types, model_dir, epochs=3, batch_size=16, lr=2e-5):
+    """Fine-tune ``model`` on ``log_file`` and save it to ``model_dir``."""
+    dataset = build_labeled_dataset(log_file, error_types, tokenizer)
+    if len(dataset) < 2:
+        raise ValueError(f"Need at least 2 labelled log lines in {log_file}, found {len(dataset)}.")
 
-    def __len__(self):
-        return len(self.data)
+    val_size = max(1, int(0.2 * len(dataset)))
+    generator = torch.Generator().manual_seed(42)
+    train_set, val_set = random_split(dataset, [len(dataset) - val_size, val_size], generator=generator)
 
-    def __getitem__(self, idx):
-        text = self.data[idx]
-        label = self.labels[idx]
+    train_loader = DataLoader(train_set, batch_size=batch_size, shuffle=True)
+    val_loader = DataLoader(val_set, batch_size=batch_size)
 
-        encoding = self.tokenizer.encode_plus(
-            text,
-            add_special_tokens=True,
-            max_length=self.max_length,
-            padding='max_length',
-            truncation=True,
-            return_attention_mask=True,
-            return_tensors='pt'
-        )
+    device = get_device()
+    model.to(device)
+    fit(model, train_loader, device, epochs=epochs, lr=lr, val_loader=val_loader)
+    save_model(model, tokenizer, error_types, model_dir)
+    print(f"Model trained and saved to {model_dir}. Number of error types: {len(error_types)}")
 
-        return {
-            'input_ids': encoding['input_ids'].flatten(),
-            'attention_mask': encoding['attention_mask'].flatten(),
-            'labels': torch.tensor(label, dtype=torch.long)
-        }
 
-def train_model(model, train_dataloader, val_dataloader, device, epochs=3):
-    optimizer = AdamW(model.parameters(), lr=2e-5)
+def retrain(model_dir, log_file, epochs=3, batch_size=16, lr=2e-5):
+    """Continue training the saved model on ``log_file`` and overwrite it safely."""
+    if not Path(log_file).is_file():
+        raise FileNotFoundError(f"No log file found for retraining at {log_file}")
+    model, tokenizer, error_types = load_model(model_dir)
+    dataset = build_labeled_dataset(log_file, error_types, tokenizer)
+    if len(dataset) == 0:
+        raise ValueError(f"No labelled log lines for known error types in {log_file}.")
 
-    for epoch in range(epochs):
-        model.train()
-        train_loss = 0
-        for batch in train_dataloader:
-            optimizer.zero_grad()
-            input_ids = batch['input_ids'].to(device)
-            attention_mask = batch['attention_mask'].to(device)
-            labels = batch['labels'].to(device)
+    print(f"Retraining model with log file: {log_file}")
+    loader = DataLoader(dataset, batch_size=batch_size, shuffle=True)
+    device = get_device()
+    model.to(device)
+    fit(model, loader, device, epochs=epochs, lr=lr)
+    save_model(model, tokenizer, error_types, model_dir)
+    print(f"Retrained model saved to {model_dir}")
 
-            outputs = model(input_ids, attention_mask=attention_mask, labels=labels)
-            loss = outputs.loss
-            train_loss += loss.item()
 
-            loss.backward()
-            optimizer.step()
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Train or retrain the error classifier")
+    parser.add_argument(
+        "--mode",
+        choices=["train", "retrain"],
+        default="train",
+        help="train: initial training from the base BERT model; "
+        "retrain: continue training the saved model (default: %(default)s)",
+    )
+    parser.add_argument("--log-file", type=Path, help="log file (default depends on mode)")
+    parser.add_argument("--error-types", type=Path, default=ERROR_TYPES_FILE)
+    parser.add_argument("--model-dir", type=Path, default=MODEL_DIR)
+    parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--lr", type=float, default=2e-5)
+    args = parser.parse_args(argv)
+    if args.epochs < 1 or args.batch_size < 1 or args.lr <= 0:
+        parser.error("--epochs and --batch-size must be >= 1 and --lr must be > 0")
+    return args
 
-        avg_train_loss = train_loss / len(train_dataloader)
 
-        model.eval()
-        val_loss = 0
-        with torch.no_grad():
-            for batch in val_dataloader:
-                input_ids = batch['input_ids'].to(device)
-                attention_mask = batch['attention_mask'].to(device)
-                labels = batch['labels'].to(device)
-
-                outputs = model(input_ids, attention_mask=attention_mask, labels=labels)
-                loss = outputs.loss
-                val_loss += loss.item()
-
-        avg_val_loss = val_loss / len(val_dataloader)
-        print(f"Epoch {epoch+1}/{epochs}, Train Loss: {avg_train_loss:.4f}, Val Loss: {avg_val_loss:.4f}")
-
-    return model
-
-def retrain_model(model, tokenizer, new_log_file, error_types_file, device, epochs=3):
-    new_dataset = ErrorDataset(new_log_file, tokenizer, error_types_file)
-    
-    dataloader = DataLoader(new_dataset, batch_size=16, shuffle=True)
-    
-    optimizer = AdamW(model.parameters(), lr=2e-5)
-    
-    for epoch in range(epochs):
-        model.train()
-        total_loss = 0
-        for batch in dataloader:
-            optimizer.zero_grad()
-            input_ids = batch['input_ids'].to(device)
-            attention_mask = batch['attention_mask'].to(device)
-            labels = batch['labels'].to(device)
-            
-            outputs = model(input_ids, attention_mask=attention_mask, labels=labels)
-            loss = outputs.loss
-            total_loss += loss.item()
-            
-            loss.backward()
-            optimizer.step()
-        
-        avg_loss = total_loss / len(dataloader)
-        print(f"Epoch {epoch+1}/{epochs}, Average Loss: {avg_loss:.4f}")
-    
-    return model
-
-def extract_error_type(line):
-    match = re.search(r'(ERROR|WARNING) \[.*?\] - (\w+):', line)
-    if match:
-        return f"{match.group(1)}_{match.group(2)}"
-    return None
-
-def main():
-    parser = argparse.ArgumentParser(description='Train or retrain error classifier')
-    parser.add_argument('--mode', choices=['train', 'retrain'], default='train', help='Mode: train or retrain (default: %(default)s)')
-    args = parser.parse_args()
-
-    # Define path to your single log file
-    log_file = "./logs/train.txt"
-    error_types_file = "./error_types.txt"
-
-    # Initialize tokenizer and model
-    tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
-
-    #Initial Training mode
-    if args.mode == 'train':
-        print("Starting initial training...")
-        dataset = ErrorDataset(log_file, tokenizer, error_types_file)
-
-        # Initialize model with the correct number of labels
-        model = BertForSequenceClassification.from_pretrained('bert-base-uncased', num_labels=len(dataset.error_types))
-
-        # Split dataset into train and validation
-        train_data, val_data = train_test_split(dataset, test_size=0.2, random_state=42)
-        
-        # Create data loaders
-        train_dataloader = DataLoader(train_data, batch_size=16, shuffle=True)
-        val_dataloader = DataLoader(val_data, batch_size=16)
-
-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        model.to(device)
-
-        # Train the model
-        trained_model = train_model(model, train_dataloader, val_dataloader, device)
-
-        # Create directory for saving the model if it doesn't exist
-        os.makedirs("./trained_model", exist_ok=True)
-
-        # Save the trained model
-        trained_model.save_pretrained("./trained_model")
-        tokenizer.save_pretrained("./trained_model")
-    
-        # Copy error_types.txt to trained_model directory
-        shutil.copy2(error_types_file, "./trained_model/error_types_updated.txt")
-
-        print(f"Model trained and saved. Number of error types: {len(dataset.error_types)}")
-
-    # Retraining mode
-    elif args.mode == 'retrain':
-
-        # Check for new log file and retrain if it exists
-        new_log_file = "./temp_log_for_retraining.txt"
-        error_types_file = "./error_types.txt"
-
-        if os.path.exists(new_log_file):
-            print(f"Retraining model with new log file: {new_log_file}")
-
-            model = BertForSequenceClassification.from_pretrained("./trained_model_updated")
-
-            tokenizer = BertTokenizer.from_pretrained("./trained_model_updated")
-
-            # Load existing error types
-            with open(error_types_file, 'r') as f:
-                existing_error_types = set(line.strip() for line in f)
-            
-            # Check for new error types in the new log file
-            new_error_types = set()
-            with open(new_log_file, 'r') as f:
-                for line in f:
-                    error_type = extract_error_type(line)  # Implement this function
-                    if error_type:
-                        new_error_types.add(error_type)
-            
-            device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-            model.to(device)
-
-            retrained_model = retrain_model(model, tokenizer, new_log_file, error_types_file, device)
-
-            # Delete the existing folder
-            shutil.rmtree("./trained_model_updated", ignore_errors=True)
-
-            # Create directory for saving the model if it doesn't exist
-            os.makedirs("./trained_model_updated", exist_ok=True)
-
-            #timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            #save_dir = f"./retrained_model_{timestamp}"
-            #os.makedirs(save_dir, exist_ok=True)
-
-            retrained_model.save_pretrained("./trained_model_updated")
-
-            tokenizer.save_pretrained("./trained_model_updated")
-            
-            with open(f"{"./trained_model"}/error_types_updated.txt", "w") as f:
-                for error_type in retrained_model.config.id2label.values():
-                    f.write(f"{error_type}\n")
-            
-            print(f"Retrained model saved, overwriting the existing model in {"./trained_model_updated"}")
+def main(argv=None) -> int:
+    args = parse_args(argv)
+    try:
+        if args.mode == "train":
+            log_file = args.log_file or DEFAULT_TRAIN_LOG
+            error_types = load_error_types(args.error_types)
+            print("Starting initial training...")
+            tokenizer = BertTokenizer.from_pretrained(BASE_MODEL, revision=BASE_MODEL_REVISION)
+            model = BertForSequenceClassification.from_pretrained(
+                BASE_MODEL,
+                revision=BASE_MODEL_REVISION,
+                num_labels=len(error_types),
+                use_safetensors=True,
+            )
+            train_initial(
+                model,
+                tokenizer,
+                log_file,
+                error_types,
+                args.model_dir,
+                epochs=args.epochs,
+                batch_size=args.batch_size,
+                lr=args.lr,
+            )
         else:
-            print(f"No new log file found for retraining at {new_log_file}")
+            retrain(
+                args.model_dir,
+                args.log_file or DEFAULT_RETRAIN_LOG,
+                epochs=args.epochs,
+                batch_size=args.batch_size,
+                lr=args.lr,
+            )
+    except (FileNotFoundError, ValueError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

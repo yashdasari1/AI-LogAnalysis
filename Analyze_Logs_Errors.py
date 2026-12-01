@@ -1,124 +1,104 @@
-Copyright 2025 Your Yash Dasari
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2025 Yash Dasari
+"""Classify ERROR/WARNING lines of a log file with the trained model."""
 
-# File: analyze_errors.py
+from __future__ import annotations
 
-from unittest import result
+import argparse
+import sys
+from pathlib import Path
+
 import torch
-from torch.utils.data import Dataset, DataLoader
-from transformers import BertTokenizer, BertForSequenceClassification
-import re
-import os
-import shutil
-import subprocess
+from torch.utils.data import DataLoader
 
-class ErrorDataset(Dataset):
-    def __init__(self, file_path, tokenizer, max_length=256):
-        self.data = []
-        self.tokenizer = tokenizer
-        self.max_length = max_length
+from log_classifier import MODEL_DIR, ErrorDataset, get_device, load_model
+from log_utils import extract_error_details, read_log_lines, sanitize_for_display
 
-        with open(file_path, 'r', encoding='utf-8') as file:
-            for line in file:
-                if "ERROR" in line or "WARNING" in line:
-                    self.data.append(line.strip())
 
-    def __len__(self):
-        return len(self.data)
+def analyze_errors(file_path, model_dir=MODEL_DIR, batch_size=16):
+    """Return ``[(log_line, predicted_error_type, confidence), ...]``."""
+    model, tokenizer, error_types = load_model(model_dir)
+    texts = list(read_log_lines(file_path))
+    if not texts:
+        return []
 
-    def __getitem__(self, idx):
-        text = self.data[idx]
-
-        encoding = self.tokenizer.encode_plus(
-            text,
-            add_special_tokens=True,
-            max_length=self.max_length,
-            padding='max_length',
-            truncation=True,
-            return_attention_mask=True,
-            return_tensors='pt'
-        )
-
-        return {
-            'input_ids': encoding['input_ids'].flatten(),
-            'attention_mask': encoding['attention_mask'].flatten(),
-        }
-
-def analyze_errors(file_path):
-    # Load the trained model and tokenizer
-    model = BertForSequenceClassification.from_pretrained("./trained_model_updated")
-    tokenizer = BertTokenizer.from_pretrained("./trained_model_updated")
-    
-    # Load error types
-    with open("./error_types.txt", "r") as f:
-        error_types = [line.strip() for line in f]
-    
-    dataset = ErrorDataset(file_path, tokenizer)
-    dataloader = DataLoader(dataset, batch_size=16)
-    
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dataloader = DataLoader(ErrorDataset(texts, tokenizer), batch_size=batch_size)
+    device = get_device()
     model.to(device)
-    
-    results = []
     model.eval()
+
+    results = []
+    index = 0
     with torch.no_grad():
         for batch in dataloader:
-            input_ids = batch['input_ids'].to(device)
-            attention_mask = batch['attention_mask'].to(device)
-            
-            outputs = model(input_ids, attention_mask=attention_mask)
-            predictions = torch.argmax(outputs.logits, dim=1)
-            
-            for error, pred in zip(input_ids, predictions):
-                error_text = tokenizer.decode(error, skip_special_tokens=True)
-                error_type = error_types[pred]
-                results.append((error_text, error_type))
-    
+            outputs = model(
+                batch["input_ids"].to(device),
+                attention_mask=batch["attention_mask"].to(device),
+            )
+            probabilities = torch.softmax(outputs.logits, dim=1)
+            confidences, predictions = probabilities.max(dim=1)
+            for confidence, prediction in zip(confidences.tolist(), predictions.tolist(), strict=False):
+                results.append((texts[index], error_types[prediction], confidence))
+                index += 1
     return results
 
-def extract_error_details(error_text):
-    # Extract timestamp, severity, component, and exception type
-    match = re.match(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) (ERROR|WARNING) \[(.*?)\] - (\w+):', error_text)
-    if match:
-        timestamp, severity, component, exception = match.groups()
-        return {
-            'timestamp': timestamp,
-            'severity': severity,
-            'component': component,
-            'exception': exception
-        }
-    return None
 
-# Main function to analyze errors in a log file
-def main():
-    # Specify the path to the any Build output log file to analyze errors
-    file_path = "./logs/test3.txt"
-    analyzed_errors = analyze_errors(file_path)
-    
-    for error_text, predicted_error_type in analyzed_errors:
-        print(f"Log Entry: {error_text}")
-        print(f"Predicted Error Type: {predicted_error_type}")
-        
-        details = extract_error_details(error_text)
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Classify errors in a log file")
+    parser.add_argument("log_file", type=Path, help="log file to analyze")
+    parser.add_argument("--model-dir", type=Path, default=MODEL_DIR)
+    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument(
+        "--retrain",
+        action="store_true",
+        help="after analysis, fine-tune the model on this log file (off by default)",
+    )
+    args = parser.parse_args(argv)
+    if args.batch_size < 1:
+        parser.error("--batch-size must be >= 1")
+    return args
+
+
+def main(argv=None) -> int:
+    args = parse_args(argv)
+    if not args.log_file.is_file():
+        print(f"Error: log file not found: {args.log_file}", file=sys.stderr)
+        return 1
+
+    try:
+        analyzed = analyze_errors(args.log_file, args.model_dir, args.batch_size)
+    except (FileNotFoundError, ValueError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+
+    if not analyzed:
+        print("No ERROR or WARNING lines found.")
+        return 0
+
+    for line, predicted_type, confidence in analyzed:
+        print(f"Log Entry: {sanitize_for_display(line)}")
+        print(f"Predicted Error Type: {predicted_type} (confidence {confidence:.1%})")
+        details = extract_error_details(line)
         if details:
             print(f"Timestamp: {details['timestamp']}")
             print(f"Severity: {details['severity']}")
-            print(f"Component: {details['component']}")
+            print(f"Component: {sanitize_for_display(details['component'])}")
             print(f"Exception: {details['exception']}")
-        
         print("---")
-    
-    # After analysis, copy the log file for retraining
-    retrain_log_path = "./temp_log_for_retraining.txt"
-    shutil.copy2(file_path, retrain_log_path)
-    print(f"Log file copied to {retrain_log_path} for retraining.")
 
-    # Automatically trigger the retraining process
-    print("Starting automatic retraining process...")
-    try:
-        subprocess.run(["python", "train_error_classifier.py", "--mode", "retrain"], check=True)
+    if args.retrain:
+        # Imported lazily so plain analysis does not need the training module.
+        from Error_Classifier_Initial_Training import retrain
+
+        print("Starting retraining...")
+        try:
+            retrain(args.model_dir, args.log_file)
+        except (FileNotFoundError, ValueError) as error:
+            print(f"Error during retraining: {error}", file=sys.stderr)
+            return 1
         print("Retraining completed successfully.")
-    except subprocess.CalledProcessError as e:
-        print(f"Error occurred during retraining: {e}")
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
