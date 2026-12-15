@@ -25,7 +25,13 @@ in the training data**, so the numbers measure generalisation rather than memori
 | Model | Accuracy | Macro F1 | Needs |
 |---|---|---|---|
 | TF-IDF + logistic regression (baseline) | 83.6% | 0.827 | scikit-learn, seconds on a CPU |
-| Fine-tuned `bert-base-uncased` | TBD | TBD | torch, one-time 440 MB download |
+| Fine-tuned `bert-base-uncased` (8 epochs, lr 5e-5) | 61.4% | 0.545 | torch, one-time 440 MB download, about 25 min on a 16-core CPU |
+
+**On this benchmark the simple baseline beats BERT.** The training set has only two phrasings per error
+type, so BERT memorises them (validation loss 0.004) and then stumbles on the held-out phrasing in the
+test set. TF-IDF gets more from shared keywords. With the old 3 epochs at lr 2e-5, BERT was undertrained
+and scored 56.3%. More varied training data, such as several phrasings per type or real reviewed logs,
+is what would let BERT pull ahead; treat the BERT row as a starting point, not a ceiling.
 
 Reproduce:
 

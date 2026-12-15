@@ -31,7 +31,7 @@ BASE_MODEL = "google-bert/bert-base-uncased"
 BASE_MODEL_REVISION = "86b5e0934494bd15c9632b12f734a8a67f723594"
 
 
-def train_initial(model, tokenizer, log_file, error_types, model_dir, epochs=3, batch_size=16, lr=2e-5):
+def train_initial(model, tokenizer, log_file, error_types, model_dir, epochs=8, batch_size=16, lr=5e-5):
     """Fine-tune ``model`` on ``log_file`` and save it to ``model_dir``."""
     dataset = build_labeled_dataset(log_file, error_types, tokenizer)
     if len(dataset) < 2:
@@ -85,9 +85,9 @@ def parse_args(argv=None):
     )
     parser.add_argument("--error-types", type=Path, default=ERROR_TYPES_FILE)
     parser.add_argument("--model-dir", type=Path, default=MODEL_DIR)
-    parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--epochs", type=int, default=8)
     parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--lr", type=float, default=2e-5)
+    parser.add_argument("--lr", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=42, help="random seed (default: %(default)s)")
     args = parser.parse_args(argv)
     if args.epochs < 1 or args.batch_size < 1 or args.lr <= 0:
