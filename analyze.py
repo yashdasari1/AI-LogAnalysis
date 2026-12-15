@@ -6,12 +6,10 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections import Counter
 from pathlib import Path
 
-import torch
-from torch.utils.data import DataLoader
-
-from log_classifier import MODEL_DIR, ErrorDataset, get_device, load_model
+from log_classifier import MODEL_DIR, load_model, predict
 from log_utils import extract_error_details, read_log_lines, sanitize_for_display
 
 
@@ -19,28 +17,8 @@ def analyze_errors(file_path, model_dir=MODEL_DIR, batch_size=16):
     """Return ``[(log_line, predicted_error_type, confidence), ...]``."""
     model, tokenizer, error_types = load_model(model_dir)
     texts = list(read_log_lines(file_path))
-    if not texts:
-        return []
-
-    dataloader = DataLoader(ErrorDataset(texts, tokenizer), batch_size=batch_size)
-    device = get_device()
-    model.to(device)
-    model.eval()
-
-    results = []
-    index = 0
-    with torch.no_grad():
-        for batch in dataloader:
-            outputs = model(
-                batch["input_ids"].to(device),
-                attention_mask=batch["attention_mask"].to(device),
-            )
-            probabilities = torch.softmax(outputs.logits, dim=1)
-            confidences, predictions = probabilities.max(dim=1)
-            for confidence, prediction in zip(confidences.tolist(), predictions.tolist(), strict=False):
-                results.append((texts[index], error_types[prediction], confidence))
-                index += 1
-    return results
+    predictions = predict(model, tokenizer, error_types, texts, batch_size)
+    return [(text, label, confidence) for text, (label, confidence) in zip(texts, predictions, strict=True)]
 
 
 def parse_args(argv=None):
@@ -86,9 +64,14 @@ def main(argv=None) -> int:
             print(f"Exception: {details['exception']}")
         print("---")
 
+    counts = Counter(predicted_type for _, predicted_type, _ in analyzed)
+    print(f"Summary: {len(analyzed)} lines, {len(counts)} error types")
+    for predicted_type, count in counts.most_common():
+        print(f"  {count:4d}  {predicted_type}")
+
     if args.retrain:
         # Imported lazily so plain analysis does not need the training module.
-        from Error_Classifier_Initial_Training import retrain
+        from train import retrain
 
         print("Starting retraining...")
         try:

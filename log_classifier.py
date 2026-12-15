@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import os
+import random
 import shutil
 import tempfile
 from collections import Counter
@@ -12,14 +13,15 @@ from collections.abc import Sequence
 from pathlib import Path
 
 import torch
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, Subset
 from transformers import BertForSequenceClassification, BertTokenizer
 
-from log_utils import extract_error_type, load_error_types, read_log_lines
+from log_utils import extract_error_type, load_error_types, model_input, read_log_lines
 
 MODEL_DIR = Path("trained_model")
 ERROR_TYPES_FILE = Path("error_types.txt")
-MAX_LENGTH = 256
+# Log lines are short once the timestamp is dropped; 128 tokens covers them with room to spare.
+MAX_LENGTH = 128
 ERROR_TYPES_COPY = "error_types.txt"  # copy stored inside the model directory
 
 
@@ -45,21 +47,41 @@ class ErrorDataset(Dataset):
 
     def __getitem__(self, idx: int) -> dict:
         encoding = self.tokenizer(
-            self.texts[idx],
+            model_input(self.texts[idx]),
             add_special_tokens=True,
             max_length=self.max_length,
-            padding="max_length",
             truncation=True,
             return_attention_mask=True,
-            return_tensors="pt",
         )
         item = {
-            "input_ids": encoding["input_ids"].flatten(),
-            "attention_mask": encoding["attention_mask"].flatten(),
+            "input_ids": encoding["input_ids"],
+            "attention_mask": encoding["attention_mask"],
         }
         if self.labels is not None:
-            item["labels"] = torch.tensor(self.labels[idx], dtype=torch.long)
+            item["labels"] = self.labels[idx]
         return item
+
+    def collate(self, items: list[dict]) -> dict:
+        """Pad a batch to its longest line (much faster than padding every line to MAX_LENGTH)."""
+        batch = self.tokenizer.pad(
+            [{"input_ids": i["input_ids"], "attention_mask": i["attention_mask"]} for i in items],
+            return_tensors="pt",
+        )
+        if "labels" in items[0]:
+            batch["labels"] = torch.tensor([i["labels"] for i in items], dtype=torch.long)
+        return dict(batch)
+
+
+def make_loader(dataset, batch_size: int, shuffle: bool = False) -> DataLoader:
+    """DataLoader with dynamic padding. Works for an ``ErrorDataset`` or a ``Subset`` of one."""
+    base = dataset.dataset if isinstance(dataset, Subset) else dataset
+    return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, collate_fn=base.collate)
+
+
+def set_seed(seed: int) -> None:
+    """Make shuffling, dropout and head initialisation repeatable."""
+    random.seed(seed)
+    torch.manual_seed(seed)
 
 
 def build_labeled_dataset(log_file, error_types: Sequence[str], tokenizer) -> ErrorDataset:
@@ -92,6 +114,26 @@ def build_labeled_dataset(log_file, error_types: Sequence[str], tokenizer) -> Er
 
 def get_device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
+def predict(model, tokenizer, error_types: Sequence[str], texts: Sequence[str], batch_size: int = 32):
+    """Return ``[(predicted_error_type, confidence), ...]`` for raw log lines."""
+    if not texts:
+        return []
+    device = get_device()
+    model.to(device)
+    model.eval()
+    results = []
+    with torch.no_grad():
+        for batch in make_loader(ErrorDataset(texts, tokenizer), batch_size):
+            logits = model(
+                batch["input_ids"].to(device),
+                attention_mask=batch["attention_mask"].to(device),
+            ).logits
+            confidences, predictions = torch.softmax(logits, dim=1).max(dim=1)
+            for confidence, prediction in zip(confidences.tolist(), predictions.tolist(), strict=True):
+                results.append((error_types[prediction], confidence))
+    return results
 
 
 def fit(
@@ -171,9 +213,7 @@ def load_model(model_dir: Path | str):
     """Load ``(model, tokenizer, error_types)`` from a directory made by ``save_model``."""
     model_dir = Path(model_dir)
     if not model_dir.is_dir():
-        raise FileNotFoundError(
-            f"Model directory '{model_dir}' not found. Run: python Error_Classifier_Initial_Training.py"
-        )
+        raise FileNotFoundError(f"Model directory '{model_dir}' not found. Run: python train.py")
     model = BertForSequenceClassification.from_pretrained(model_dir, use_safetensors=True)  # nosec B615 - local directory
     tokenizer = BertTokenizer.from_pretrained(model_dir)  # nosec B615 - local directory
     labels_copy = model_dir / ERROR_TYPES_COPY

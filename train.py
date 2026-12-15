@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 import torch
-from torch.utils.data import DataLoader, random_split
+from torch.utils.data import random_split
 from transformers import BertForSequenceClassification, BertTokenizer
 
 from log_classifier import (
@@ -19,12 +19,13 @@ from log_classifier import (
     fit,
     get_device,
     load_model,
+    make_loader,
     save_model,
+    set_seed,
 )
 from log_utils import load_error_types
 
-DEFAULT_TRAIN_LOG = Path("logs/train.txt")
-DEFAULT_RETRAIN_LOG = Path("temp_log_for_retraining.txt")
+DEFAULT_TRAIN_LOG = Path("data/train.txt")
 # Pinned commit of google-bert/bert-base-uncased: reproducible and safe from upstream changes.
 BASE_MODEL = "google-bert/bert-base-uncased"
 BASE_MODEL_REVISION = "86b5e0934494bd15c9632b12f734a8a67f723594"
@@ -40,8 +41,8 @@ def train_initial(model, tokenizer, log_file, error_types, model_dir, epochs=3, 
     generator = torch.Generator().manual_seed(42)
     train_set, val_set = random_split(dataset, [len(dataset) - val_size, val_size], generator=generator)
 
-    train_loader = DataLoader(train_set, batch_size=batch_size, shuffle=True)
-    val_loader = DataLoader(val_set, batch_size=batch_size)
+    train_loader = make_loader(train_set, batch_size, shuffle=True)
+    val_loader = make_loader(val_set, batch_size)
 
     device = get_device()
     model.to(device)
@@ -60,7 +61,7 @@ def retrain(model_dir, log_file, epochs=3, batch_size=16, lr=2e-5):
         raise ValueError(f"No labelled log lines for known error types in {log_file}.")
 
     print(f"Retraining model with log file: {log_file}")
-    loader = DataLoader(dataset, batch_size=batch_size, shuffle=True)
+    loader = make_loader(dataset, batch_size, shuffle=True)
     device = get_device()
     model.to(device)
     fit(model, loader, device, epochs=epochs, lr=lr)
@@ -77,20 +78,28 @@ def parse_args(argv=None):
         help="train: initial training from the base BERT model; "
         "retrain: continue training the saved model (default: %(default)s)",
     )
-    parser.add_argument("--log-file", type=Path, help="log file (default depends on mode)")
+    parser.add_argument(
+        "--log-file",
+        type=Path,
+        help=f"log file: training data (default: {DEFAULT_TRAIN_LOG}); required for --mode retrain",
+    )
     parser.add_argument("--error-types", type=Path, default=ERROR_TYPES_FILE)
     parser.add_argument("--model-dir", type=Path, default=MODEL_DIR)
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--lr", type=float, default=2e-5)
+    parser.add_argument("--seed", type=int, default=42, help="random seed (default: %(default)s)")
     args = parser.parse_args(argv)
     if args.epochs < 1 or args.batch_size < 1 or args.lr <= 0:
         parser.error("--epochs and --batch-size must be >= 1 and --lr must be > 0")
+    if args.mode == "retrain" and args.log_file is None:
+        parser.error("--mode retrain requires --log-file")
     return args
 
 
 def main(argv=None) -> int:
     args = parse_args(argv)
+    set_seed(args.seed)
     try:
         if args.mode == "train":
             log_file = args.log_file or DEFAULT_TRAIN_LOG
@@ -116,7 +125,7 @@ def main(argv=None) -> int:
         else:
             retrain(
                 args.model_dir,
-                args.log_file or DEFAULT_RETRAIN_LOG,
+                args.log_file,
                 epochs=args.epochs,
                 batch_size=args.batch_size,
                 lr=args.lr,

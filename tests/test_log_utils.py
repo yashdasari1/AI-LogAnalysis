@@ -6,11 +6,14 @@ from pathlib import Path
 import pytest
 
 from log_utils import (
+    classification_scores,
     extract_error_details,
     extract_error_type,
     load_error_types,
+    model_input,
     read_log_lines,
     sanitize_for_display,
+    top_confusions,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -79,3 +82,37 @@ def test_repository_error_types_are_valid():
 @pytest.mark.parametrize("name", [p.name for p in ROOT.glob("*.py")])
 def test_python_files_compile(name):
     py_compile.compile(str(ROOT / name), doraise=True)
+
+
+def test_model_input_hides_timestamp_and_label():
+    assert model_input(LINE) == "ERROR [DatabaseConnection] - timed out"
+    iso = "2025-01-25T16:05:00.123 WARNING [M] - MemoryLowWarning: low"
+    assert model_input(iso) == "WARNING [M] - low"
+    assert model_input("ERROR something broke") == "ERROR something broke"
+
+
+def test_classification_scores():
+    y_true = ["A", "A", "B", "C"]
+    y_pred = ["A", "B", "B", "B"]
+    scores = classification_scores(y_true, y_pred)
+    assert scores["accuracy"] == pytest.approx(0.5)
+    assert scores["per_class"]["A"] == {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": pytest.approx(2 / 3),
+        "support": 2,
+    }
+    assert scores["per_class"]["B"]["precision"] == pytest.approx(1 / 3)
+    assert scores["per_class"]["C"]["f1"] == 0.0
+    assert scores["macro_f1"] == pytest.approx((2 / 3 + 0.5 + 0.0) / 3)
+    with pytest.raises(ValueError):
+        classification_scores(["A"], [])
+    with pytest.raises(ValueError):
+        classification_scores([], [])
+
+
+def test_top_confusions():
+    y_true = ["A", "A", "A", "B", "B"]
+    y_pred = ["B", "B", "A", "A", "B"]
+    assert top_confusions(y_true, y_pred) == [("A", "B", 2), ("B", "A", 1)]
+    assert top_confusions(y_true, y_pred, k=1) == [("A", "B", 2)]

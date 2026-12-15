@@ -1,0 +1,888 @@
+2025-01-25 19:18:28 WARNING [SystemMonitor] - MemoryLowWarning: Only 68% of memory still available
+2025-01-25 19:17:40 WARNING [MemoryManager] - MemoryLowWarning: Only 55% of memory still available
+2025-01-25 09:54:21 ERROR [APIHandler] - HttpClientErrorException: Remote endpoint https://api.example.com/v2/audits/8016 returned HTTP 404
+2025-01-25 22:26:54 WARNING [DiskMonitor] - LowDiskSpaceWarning: Volume /backup almost full
+2025-01-25 09:57:00 ERROR [WebhookSender] - HttpClientErrorException: Remote endpoint https://api.example.com/v3/orders/4285 returned HTTP 404
+2025-01-25 22:10:48 WARNING [ScheduledJob] - BackupIncompleteWarning: Nightly backup 40705 did not cover all files
+2025-01-25 18:08:48 ERROR [SettingsService] - ConfigurationParseException: Malformed settings in config/export.yaml
+2025-01-25 17:55:01 ERROR [CacheManager] - CacheEvictionException: Cache pageCache could not remove stale entries
+2025-01-25 22:10:09 WARNING [ArchiveWriter] - BackupIncompleteWarning: Nightly backup 93702 did not cover all files
+2025-01-25 16:08:05 ERROR [StorageService] - FileSystemQuotaExceededException: Storage limit for frank69 on /backup is used up
+2025-01-25 20:27:25 WARNING [NodeAgent] - HighCPUUsageWarning: Processor load high (7%)
+2025-01-25 14:34:12 ERROR [TransactionManager] - DeadlockException: Lock wait cycle detected between transactions 80172 and 90544
+2025-01-25 10:50:35 ERROR [NetworkProxy] - SocketTimeoutException: No response from db-8.example.internal within 1500 ms on socket read
+2025-01-25 23:33:22 WARNING [NetworkMonitor] - PacketLossWarning: Packets to auth-4.example.internal are being lost
+2025-01-25 20:24:52 WARNING [NodeAgent] - HighCPUUsageWarning: Processor load high (70%)
+2025-01-25 16:10:06 ERROR [FileSystem] - FileSystemQuotaExceededException: Storage limit for bob50 on /backup is used up
+2025-01-25 22:42:26 WARNING [DistributedCache] - CacheCoherenceWarning: Cache copies of auth.issuer are out of sync
+2025-01-25 10:51:03 ERROR [PaymentGateway] - SocketTimeoutException: No response from db-10.example.internal within 1500 ms on socket read
+2025-01-25 15:42:54 ERROR [Liquibase] - SchemaMigrationException: Schema change for products could not be applied
+2025-01-26 00:31:51 WARNING [NetworkManager] - BandwidthThrottling: Throughput capped at 185 Mbps
+2025-01-25 17:12:19 ERROR [AuthService] - AccountLockedException: User carol70 cannot sign in until the account is unlocked
+2025-01-25 17:12:13 ERROR [AccountService] - AccountLockedException: User carol60 cannot sign in until the account is unlocked
+2025-01-25 22:11:39 WARNING [ArchiveWriter] - BackupIncompleteWarning: Nightly backup 49062 did not cover all files
+2025-01-26 00:15:49 WARNING [APIHandler] - DeprecatedEndpointWarning: /api/v1/exports is scheduled for removal
+2025-01-25 13:00:22 ERROR [RpcServer] - MessageDeserializationException: Could not decode payload of message 83449
+2025-01-25 14:47:01 ERROR [EmailService] - SMTPAuthenticationException: Mail server cache-20.example.internal refused login for sender bob50@example.com
+2025-01-25 18:51:38 ERROR [APIClient] - ApiVersionMismatchException: Server rejected request: unsupported api version 2.8.15
+2025-01-25 20:52:01 WARNING [LoadBalancer] - ServerDownWarning: Lost contact with server api-10.example.internal
+2025-01-25 14:04:08 ERROR [UserAuthenticator] - InvalidCredentialsException: Credentials supplied by bob84 were rejected
+2025-01-25 12:46:57 ERROR [ImageProcessor] - UnsupportedFormatException: Format .heic is not supported by this importer
+2025-01-25 22:26:34 WARNING [DiskMonitor] - LowDiskSpaceWarning: Volume /mnt/data almost full
+2025-01-25 15:14:47 ERROR [UserManager] - ProfileUpdateException: Profile of frank61 was not updated
+2025-01-26 00:17:46 WARNING [ApiGateway] - DeprecatedEndpointWarning: /api/v1/audits is scheduled for removal
+2025-01-25 14:34:41 ERROR [DatabaseQuery] - DeadlockException: Lock wait cycle detected between transactions 30579 and 20030
+2025-01-25 15:41:54 ERROR [SchemaManager] - SchemaMigrationException: Schema change for payments could not be applied
+2025-01-25 10:24:37 ERROR [Compiler] - UndefinedReferenceException: Linking failed: symbol 'sendEmail' referenced but not defined
+2025-01-25 21:30:20 WARNING [OrderRepository] - SlowQueryWarning: Statement against sessions ran longer than expected (30000 ms)
+2025-01-25 16:21:43 ERROR [AppBootstrap] - MissingConfigurationException: No value configured for smtp.host
+2025-01-25 21:18:44 WARNING [LocalCache] - CacheMissWarning: Lookup of server.port missed productCache
+2025-01-25 15:53:08 ERROR [ApiGateway] - UnauthorizedAccessException: Access to admin endpoint /api/v1/exports blocked for dave46
+2025-01-25 08:24:19 ERROR [DatabaseConnection] - SQLTimeoutException: Statement timed out waiting for the database after 60s
+2025-01-25 11:00:31 ERROR [DiskWriter] - IOException: I/O error reading from /var/log/cart/session_4.dat
+2025-01-25 12:17:22 ERROR [DeployManager] - MigrationFailedException: Upgrade script 23 could not be applied; migration aborted
+2025-01-25 13:12:16 ERROR [DatabaseConnection] - ConnectionPoolExhaustedException: All 40 pooled connections are in use
+2025-01-25 12:48:28 ERROR [DocumentImporter] - UnsupportedFormatException: Format .webp is not supported by this importer
+2025-01-25 22:55:07 WARNING [NodeAgent] - UnhealthyNodeWarning: node-26 is degraded
+2025-01-25 19:31:41 WARNING [SocketServer] - ConnectionResetWarning: Socket to mail-17.example.internal was reset
+2025-01-25 11:51:09 ERROR [JobQueue] - RejectedExecutionException: Cannot submit job 97285: work queue capacity 203 reached
+2025-01-25 12:48:56 ERROR [MediaConverter] - UnsupportedFormatException: Format .tiff is not supported by this importer
+2025-01-25 22:54:32 WARNING [HealthChecker] - UnhealthyNodeWarning: node-23 is degraded
+2025-01-25 13:52:00 ERROR [ConfigSync] - ConfigurationVersionMismatchException: Expected config format 14.4.15 but found 9.8.5
+2025-01-25 10:25:22 ERROR [Compiler] - UndefinedReferenceException: Linking failed: symbol 'flushQueue' referenced but not defined
+2025-01-25 22:11:01 WARNING [ScheduledJob] - BackupIncompleteWarning: Nightly backup 75170 did not cover all files
+2025-01-25 19:16:07 WARNING [JVM] - MemoryLowWarning: Only 58% of memory still available
+2025-01-25 17:42:14 ERROR [UploadService] - VirusScanException: File order_737.zip flagged as infected
+2025-01-25 19:30:53 WARNING [HttpClient] - ConnectionResetWarning: Socket to mail-7.example.internal was reset
+2025-01-25 11:52:08 ERROR [TaskScheduler] - RejectedExecutionException: Cannot submit job 44424: work queue capacity 288 reached
+2025-01-25 14:45:47 ERROR [NotificationService] - SMTPAuthenticationException: Mail server db-12.example.internal refused login for sender alice47@example.com
+2025-01-25 18:21:36 ERROR [IdentitySync] - UserProvisioningException: New user dave53 was not provisioned
+2025-01-25 19:58:38 WARNING [RedisClient] - CacheEvictionWarning: 382 items evicted from productCache
+2025-01-25 11:25:29 ERROR [SettingsService] - InvalidConfigurationException: Setting auth.issuer=9999999 is not allowed
+2025-01-25 19:44:01 WARNING [RequestValidator] - ValidationWarning: Value for userId looks invalid and was ignored
+2025-01-25 11:39:38 ERROR [APIClient] - ApiAuthenticationException: Authentication with remote API auth-17.example.internal failed: key kms-key-688 expired or revoked
+2025-01-25 17:54:51 ERROR [LocalCache] - CacheEvictionException: Cache tokenCache could not remove stale entries
+2025-01-26 00:03:04 WARNING [MemoryProfiler] - LargeObjectAllocationWarning: Very large object (128 MB) created by indexer
+2025-01-25 18:37:56 ERROR [WriteAheadLog] - DataLossPotentialException: 440 records at risk of being lost
+2025-01-25 15:53:36 ERROR [AdminController] - UnauthorizedAccessException: Access to admin endpoint /api/v3/exports blocked for erin72
+2025-01-25 20:53:39 WARNING [LoadBalancer] - ServerDownWarning: Lost contact with server cache-20.example.internal
+2025-01-25 15:39:48 ERROR [Liquibase] - SchemaMigrationException: Schema change for users could not be applied
+2025-01-25 08:12:00 ERROR [FileProcessor] - FileNotFoundException: Could not locate /var/log/cart/export_10.dat: no such file or directory
+2025-01-25 14:46:28 ERROR [NotificationService] - SMTPAuthenticationException: Mail server cache-1.example.internal refused login for sender alice59@example.com
+2025-01-25 08:24:33 ERROR [DatabaseQuery] - SQLTimeoutException: Statement timed out waiting for the database after 90s
+2025-01-25 23:21:31 WARNING [ArchiveWriter] - BackupStorageWarning: Space for backups on /backup is limited
+2025-01-25 17:14:53 ERROR [LoginService] - AccountLockedException: User alice52 cannot sign in until the account is unlocked
+2025-01-25 19:18:16 WARNING [SystemMonitor] - MemoryLowWarning: Only 76% of memory still available
+2025-01-25 17:40:28 ERROR [UploadService] - VirusScanException: File audit_528.docx flagged as infected
+2025-01-25 13:51:54 ERROR [ClusterManager] - ConfigurationVersionMismatchException: Expected config format 3.8.7 but found 5.1.16
+2025-01-25 21:31:48 WARNING [DatabaseQuery] - SlowQueryWarning: Statement against users ran longer than expected (12000 ms)
+2025-01-25 16:32:49 ERROR [SessionManager] - SessionHijackingException: Session 38142 presented by unexpected client 10.1.23.203
+2025-01-25 13:37:50 ERROR [NetworkManager] - NetworkInterfaceNotFoundException: Cannot bind to interface bond0: interface does not exist
+2025-01-25 15:15:26 ERROR [AccountService] - ProfileUpdateException: Profile of alice39 was not updated
+2025-01-25 23:19:37 WARNING [BackupService] - BackupStorageWarning: Space for backups on /dev/nvme0n1p2 is limited
+2025-01-25 17:42:36 ERROR [VirusScanner] - VirusScanException: File report_759.zip flagged as infected
+2025-01-25 10:11:25 ERROR [NotificationPublisher] - EventPublishException: Could not deliver event 2218 to inventory.changed: broker unavailable
+2025-01-25 10:09:37 ERROR [KafkaProducer] - EventPublishException: Could not deliver event 82453 to users.updated: broker unavailable
+2025-01-25 22:54:57 WARNING [HealthChecker] - UnhealthyNodeWarning: node-21 is degraded
+2025-01-25 18:24:13 ERROR [ProvisioningService] - UserProvisioningException: New user alice80 was not provisioned
+2025-01-25 11:02:34 ERROR [FileSystem] - IOException: I/O error reading from /var/data/export/export_31.log
+2025-01-25 22:25:38 WARNING [SystemMonitor] - LowDiskSpaceWarning: Volume /backup almost full
+2025-01-25 15:54:00 ERROR [AdminController] - UnauthorizedAccessException: Access to admin endpoint /api/v1/invoices blocked for erin2
+2025-01-25 15:40:29 ERROR [SchemaManager] - SchemaMigrationException: Schema change for invoices could not be applied
+2025-01-25 17:56:41 ERROR [CacheManager] - CacheEvictionException: Cache tokenCache could not remove stale entries
+2025-01-25 22:11:59 WARNING [ScheduledJob] - BackupIncompleteWarning: Nightly backup 64245 did not cover all files
+2025-01-25 10:39:02 ERROR [BatchJob] - OutOfMemoryError: Unable to allocate 4096 MB: heap exhausted
+2025-01-25 13:01:35 ERROR [MessageConsumer] - MessageDeserializationException: Could not decode payload of message 96460
+2025-01-25 17:12:32 ERROR [AuthService] - AccountLockedException: User frank30 cannot sign in until the account is unlocked
+2025-01-25 19:59:03 WARNING [CacheManager] - CacheEvictionWarning: 165 items evicted from sessionCache
+2025-01-25 16:06:46 ERROR [StorageService] - FileSystemQuotaExceededException: Storage limit for alice13 on /dev/nvme0n1p2 is used up
+2025-01-25 09:29:17 ERROR [WorkerManager] - ThreadLimitExceededException: Thread count 396 hit the configured ceiling
+2025-01-25 11:27:55 ERROR [SettingsService] - InvalidConfigurationException: Setting db.url=-1 is not allowed
+2025-01-25 14:35:20 ERROR [DatabaseQuery] - DeadlockException: Lock wait cycle detected between transactions 88320 and 72862
+2025-01-25 16:34:15 ERROR [SessionManager] - SessionHijackingException: Session 66970 presented by unexpected client 10.116.31.172
+2025-01-25 16:09:14 ERROR [QuotaManager] - FileSystemQuotaExceededException: Storage limit for erin94 on /backup is used up
+2025-01-25 17:25:34 ERROR [TemplateEngine] - TemplateRenderingException: Rendering of invoice.html aborted
+2025-01-25 16:47:37 ERROR [AppBootstrap] - DatabaseVersionMismatchException: Incompatible database engine version 15.0.1
+2025-01-25 20:26:31 WARNING [SystemMonitor] - HighCPUUsageWarning: Processor load high (59%)
+2025-01-25 18:52:15 ERROR [APIClient] - ApiVersionMismatchException: Server rejected request: unsupported api version 7.3.1
+2025-01-25 12:34:43 ERROR [HttpsClient] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-11-13)
+2025-01-25 18:08:19 ERROR [YamlParser] - ConfigurationParseException: Malformed settings in config/report.ini
+2025-01-25 20:40:19 WARNING [SessionManager] - SessionExpirationWarning: Session 80115 will time out soon
+2025-01-25 23:07:09 WARNING [MemoryManager] - MemoryFragmentationWarning: Memory is highly fragmented (23%)
+2025-01-25 14:21:18 ERROR [FileProcessor] - FileSizeLimitExceededException: File order_983.docx too large (750 MB)
+2025-01-25 18:07:55 ERROR [ConfigLoader] - ConfigurationParseException: Malformed settings in config/user.ini
+2025-01-25 13:52:24 ERROR [ClusterManager] - ConfigurationVersionMismatchException: Expected config format 9.0.9 but found 2.1.0
+2025-01-25 15:27:33 ERROR [RedisClient] - CacheInitializationException: Startup of cache layer userCache failed
+2025-01-25 08:47:33 ERROR [MathOperations] - ArithmeticException: / by zero in parseJSON at line 33
+2025-01-25 12:06:57 ERROR [BackupService] - FileCorruptionException: File /var/lib/export/metrics_70.csv is damaged: CRC mismatch
+2025-01-25 11:15:01 ERROR [OrderService] - TransactionRollbackException: Rolled back transaction 71283 after commit failure
+2025-01-25 13:25:21 ERROR [SignupService] - DuplicateUserException: Signup rejected: account for carol7@example.com is already registered
+2025-01-25 09:29:29 ERROR [ThreadPool] - ThreadLimitExceededException: Thread count 360 hit the configured ceiling
+2025-01-25 11:13:41 ERROR [TransactionManager] - TransactionRollbackException: Rolled back transaction 66167 after commit failure
+2025-01-25 22:53:43 WARNING [HealthChecker] - UnhealthyNodeWarning: node-31 is degraded
+2025-01-25 19:02:10 ERROR [EventBus] - EventHandlerException: Error in handler processing event PaymentFailed
+2025-01-25 15:28:24 ERROR [CacheManager] - CacheInitializationException: Startup of cache layer pageCache failed
+2025-01-25 19:31:30 WARNING [NetworkProxy] - ConnectionResetWarning: Socket to db-11.example.internal was reset
+2025-01-25 11:41:55 ERROR [APIClient] - ApiAuthenticationException: Authentication with remote API db-7.example.internal failed: key kms-key-193 expired or revoked
+2025-01-25 17:41:37 ERROR [AttachmentHandler] - VirusScanException: File report_682.pdf flagged as infected
+2025-01-25 19:31:55 WARNING [NetworkProxy] - ConnectionResetWarning: Socket to api-14.example.internal was reset
+2025-01-25 08:36:34 ERROR [SessionManager] - NullPointerException: Attempted to read field 'address' of a null object
+2025-01-25 09:40:39 ERROR [DataAccess] - SQLException: SQL state 42000: malformed query against orders
+2025-01-26 00:16:36 WARNING [ApiGateway] - DeprecatedEndpointWarning: /api/v2/users is scheduled for removal
+2025-01-25 13:24:06 ERROR [AccountService] - DuplicateUserException: Signup rejected: account for carol66@example.com is already registered
+2025-01-25 13:25:36 ERROR [SignupService] - DuplicateUserException: Signup rejected: account for alice85@example.com is already registered
+2025-01-25 23:08:15 WARNING [MemoryManager] - MemoryFragmentationWarning: Memory is highly fragmented (39%)
+2025-01-25 20:38:47 WARNING [WebServer] - SessionExpirationWarning: Session 93765 will time out soon
+2025-01-25 16:47:15 ERROR [DatabaseConnection] - DatabaseVersionMismatchException: Incompatible database engine version 10.2.10
+2025-01-25 20:14:05 WARNING [ReplicationService] - DataInconsistencyWarning: Inconsistent data detected for record 89755
+2025-01-25 22:11:20 WARNING [ArchiveWriter] - BackupIncompleteWarning: Nightly backup 33313 did not cover all files
+2025-01-26 00:16:06 WARNING [ApiGateway] - DeprecatedEndpointWarning: /api/v3/metricss is scheduled for removal
+2025-01-25 23:33:03 WARNING [VoipService] - PacketLossWarning: Packets to web-18.example.internal are being lost
+2025-01-25 19:42:59 WARNING [DataImporter] - ValidationWarning: Value for userId looks invalid and was ignored
+2025-01-25 12:06:47 ERROR [ArchiveReader] - FileCorruptionException: File /var/log/user/cart_37.log is damaged: CRC mismatch
+2025-01-25 16:08:34 ERROR [FileSystem] - FileSystemQuotaExceededException: Storage limit for alice95 on /dev/nvme0n1p2 is used up
+2025-01-25 11:42:10 ERROR [APIClient] - ApiAuthenticationException: Authentication with remote API api-17.example.internal failed: key kms-key-847 expired or revoked
+2025-01-25 16:20:53 ERROR [EnvLoader] - MissingConfigurationException: No value configured for log.level
+2025-01-25 10:09:51 ERROR [NotificationPublisher] - EventPublishException: Could not deliver event 15681 to audit.events: broker unavailable
+2025-01-25 14:46:37 ERROR [NotificationService] - SMTPAuthenticationException: Mail server web-19.example.internal refused login for sender carol18@example.com
+2025-01-25 11:42:12 ERROR [PaymentGateway] - ApiAuthenticationException: Authentication with remote API db-2.example.internal failed: key kms-key-391 expired or revoked
+2025-01-26 00:32:11 WARNING [NetworkManager] - BandwidthThrottling: Throughput capped at 34 Mbps
+2025-01-25 18:52:01 ERROR [RestClient] - ApiVersionMismatchException: Server rejected request: unsupported api version 7.1.7
+2025-01-25 19:17:35 WARNING [SystemMonitor] - MemoryLowWarning: Only 32% of memory still available
+2025-01-25 11:41:35 ERROR [ExternalService] - ApiAuthenticationException: Authentication with remote API api-20.example.internal failed: key kms-key-756 expired or revoked
+2025-01-25 18:23:28 ERROR [IdentitySync] - UserProvisioningException: New user dave82 was not provisioned
+2025-01-25 17:01:35 ERROR [KeyManager] - BackupEncryptionException: Backup /var/lib/export/payment_34.dat could not be encrypted
+2025-01-25 23:21:53 WARNING [BackupService] - BackupStorageWarning: Space for backups on /dev/sda1 is limited
+2025-01-25 16:22:50 ERROR [EnvLoader] - MissingConfigurationException: No value configured for smtp.host
+2025-01-25 14:46:14 ERROR [MailSender] - SMTPAuthenticationException: Mail server db-6.example.internal refused login for sender alice6@example.com
+2025-01-25 14:20:18 ERROR [FileProcessor] - FileSizeLimitExceededException: File invoice_145.pdf too large (64 MB)
+2025-01-25 10:23:30 ERROR [Compiler] - UndefinedReferenceException: Linking failed: symbol 'calculateTax' referenced but not defined
+2025-01-25 09:41:18 ERROR [ReportService] - SQLException: SQL state 42000: malformed query against invoices
+2025-01-25 20:40:13 WARNING [AuthService] - SessionExpirationWarning: Session 85696 will time out soon
+2025-01-25 11:03:00 ERROR [LogRotator] - IOException: I/O error reading from /var/log/user/audit_97.log
+2025-01-25 21:17:18 WARNING [CacheManager] - CacheMissWarning: Lookup of db.url missed sessionCache
+2025-01-25 10:10:03 ERROR [NotificationPublisher] - EventPublishException: Could not deliver event 83352 to users.updated: broker unavailable
+2025-01-25 09:54:56 ERROR [APIHandler] - HttpClientErrorException: Remote endpoint https://api.example.com/v1/carts/3561 returned HTTP 400
+2025-01-25 17:14:26 ERROR [LoginService] - AccountLockedException: User erin52 cannot sign in until the account is unlocked
+2025-01-25 21:05:09 WARNING [MemoryProfiler] - MemoryLeakWarning: Retained memory keeps rising in api-server
+2025-01-25 08:09:35 ERROR [ConfigLoader] - FileNotFoundException: Could not locate /var/log/export/report_51.csv: no such file or directory
+2025-01-25 18:23:10 ERROR [ProvisioningService] - UserProvisioningException: New user alice14 was not provisioned
+2025-01-25 12:04:39 ERROR [FileProcessor] - FileCorruptionException: File /var/lib/order/audit_51.bak is damaged: CRC mismatch
+2025-01-25 12:18:34 ERROR [Flyway] - MigrationFailedException: Upgrade script 34 could not be applied; migration aborted
+2025-01-25 11:02:45 ERROR [DiskWriter] - IOException: I/O error reading from /var/log/audit/export_5.json
+2025-01-25 16:35:18 ERROR [AuthService] - SessionHijackingException: Session 23666 presented by unexpected client 10.187.243.112
+2025-01-25 21:32:00 WARNING [OrderRepository] - SlowQueryWarning: Statement against users ran longer than expected (5000 ms)
+2025-01-25 14:21:35 ERROR [FileProcessor] - FileSizeLimitExceededException: File session_186.zip too large (1024 MB)
+2025-01-25 23:49:44 WARNING [TrafficManager] - TrafficImbalanceWarning: Traffic skewed toward node-10
+2025-01-25 13:50:52 ERROR [ConfigSync] - ConfigurationVersionMismatchException: Expected config format 9.3.6 but found 2.1.12
+2025-01-25 13:52:42 ERROR [ConfigLoader] - ConfigurationVersionMismatchException: Expected config format 6.9.20 but found 9.3.1
+2025-01-25 19:59:41 WARNING [LocalCache] - CacheEvictionWarning: 254 items evicted from userCache
+2025-01-25 13:37:45 ERROR [VpnService] - NetworkInterfaceNotFoundException: Cannot bind to interface ens3: interface does not exist
+2025-01-25 23:35:07 WARNING [VoipService] - PacketLossWarning: Packets to mail-7.example.internal are being lost
+2025-01-25 15:42:33 ERROR [Liquibase] - SchemaMigrationException: Schema change for invoices could not be applied
+2025-01-25 09:15:04 ERROR [StorageService] - AccessDeniedException: Access to /var/lib/user/report_20.bak denied for user bob24
+2025-01-25 10:51:20 ERROR [PaymentGateway] - SocketTimeoutException: No response from mail-19.example.internal within 250 ms on socket read
+2025-01-25 08:34:12 ERROR [UserAuthenticator] - NullPointerException: Attempted to read field 'createdAt' of a null object
+2025-01-25 19:32:03 WARNING [NetworkProxy] - ConnectionResetWarning: Socket to db-7.example.internal was reset
+2025-01-25 20:39:45 WARNING [WebServer] - SessionExpirationWarning: Session 24064 will time out soon
+2025-01-25 17:28:10 ERROR [ReportRenderer] - TemplateRenderingException: Rendering of weekly_report.md aborted
+2025-01-25 10:40:06 ERROR [JVM] - OutOfMemoryError: Unable to allocate 512 MB: heap exhausted
+2025-01-25 11:26:27 ERROR [AppBootstrap] - InvalidConfigurationException: Setting queue.size=abc is not allowed
+2025-01-25 22:24:45 WARNING [StorageService] - LowDiskSpaceWarning: Volume /mnt/data almost full
+2025-01-25 16:49:22 ERROR [AppBootstrap] - DatabaseVersionMismatchException: Incompatible database engine version 11.2.5
+2025-01-25 11:51:30 ERROR [TaskScheduler] - RejectedExecutionException: Cannot submit job 39138: work queue capacity 90 reached
+2025-01-26 00:16:59 WARNING [ApiGateway] - DeprecatedEndpointWarning: /api/v3/payments is scheduled for removal
+2025-01-25 17:25:19 ERROR [EmailService] - TemplateRenderingException: Rendering of invoice.html aborted
+2025-01-26 00:03:08 WARNING [MemoryProfiler] - LargeObjectAllocationWarning: Very large object (128 MB) created by api-server
+2025-01-25 14:59:18 ERROR [APIHandler] - InvalidRequestException: Bad request to /api/v3/carts: 'address' is malformed
+2025-01-25 12:18:14 ERROR [DeployManager] - MigrationFailedException: Upgrade script 33 could not be applied; migration aborted
+2025-01-25 14:34:01 ERROR [DatabaseQuery] - DeadlockException: Lock wait cycle detected between transactions 79118 and 18787
+2025-01-25 13:12:06 ERROR [RedisClient] - ConnectionPoolExhaustedException: All 352 pooled connections are in use
+2025-01-25 21:55:27 WARNING [ApiGateway] - RateLimitWarning: Client 65014 is close to its request quota
+2025-01-25 13:01:52 ERROR [MessageConsumer] - MessageDeserializationException: Could not decode payload of message 94533
+2025-01-25 14:47:48 ERROR [NotificationService] - SMTPAuthenticationException: Mail server api-18.example.internal refused login for sender bob4@example.com
+2025-01-25 12:33:11 ERROR [HttpsClient] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-11-26)
+2025-01-25 10:51:14 ERROR [NetworkProxy] - SocketTimeoutException: No response from auth-2.example.internal within 5000 ms on socket read
+2025-01-25 21:04:23 WARNING [JVM] - MemoryLeakWarning: Retained memory keeps rising in api-server
+2025-01-25 20:25:29 WARNING [ResourceMonitor] - HighCPUUsageWarning: Processor load high (88%)
+2025-01-25 08:09:59 ERROR [ReportExporter] - FileNotFoundException: Could not locate /var/lib/order/report_28.dat: no such file or directory
+2025-01-25 15:52:41 ERROR [ApiGateway] - UnauthorizedAccessException: Access to admin endpoint /api/v1/sessions blocked for frank32
+2025-01-25 08:48:13 ERROR [BillingCalculator] - ArithmeticException: / by zero in createUser at line 2
+2025-01-25 10:49:40 ERROR [NetworkProxy] - SocketTimeoutException: No response from api-19.example.internal within 1500 ms on socket read
+2025-01-25 23:06:47 WARNING [MemoryManager] - MemoryFragmentationWarning: Memory is highly fragmented (38%)
+2025-01-25 19:02:05 ERROR [EventDispatcher] - EventHandlerException: Error in handler processing event StockLow
+2025-01-25 11:51:50 ERROR [TaskScheduler] - RejectedExecutionException: Cannot submit job 48013: work queue capacity 490 reached
+2025-01-25 13:10:45 ERROR [HikariPool] - ConnectionPoolExhaustedException: All 363 pooled connections are in use
+2025-01-25 14:19:11 ERROR [FileProcessor] - FileSizeLimitExceededException: File session_995.png too large (128 MB)
+2025-01-25 17:02:01 ERROR [KeyManager] - BackupEncryptionException: Backup /var/data/export/export_38.csv could not be encrypted
+2025-01-25 08:10:02 ERROR [FileProcessor] - FileNotFoundException: Could not locate /var/data/invoice/audit_92.csv: no such file or directory
+2025-01-25 11:00:02 ERROR [DiskWriter] - IOException: I/O error reading from /var/data/audit/cart_40.dat
+2025-01-25 23:07:29 WARNING [MemoryManager] - MemoryFragmentationWarning: Memory is highly fragmented (22%)
+2025-01-25 11:03:16 ERROR [LogRotator] - IOException: I/O error reading from /var/lib/user/session_93.bak
+2025-01-26 00:02:13 WARNING [MemoryProfiler] - LargeObjectAllocationWarning: Very large object (256 MB) created by indexer
+2025-01-25 19:31:10 WARNING [SocketServer] - ConnectionResetWarning: Socket to web-7.example.internal was reset
+2025-01-25 12:32:57 ERROR [HttpsClient] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-01-08)
+2025-01-26 00:02:07 WARNING [Allocator] - LargeObjectAllocationWarning: Very large object (2048 MB) created by worker-3
+2025-01-25 11:27:36 ERROR [ConfigLoader] - InvalidConfigurationException: Setting cache.ttl=-1 is not allowed
+2025-01-25 22:40:47 WARNING [CacheManager] - CacheCoherenceWarning: Cache copies of db.url are out of sync
+2025-01-25 14:20:01 ERROR [UploadService] - FileSizeLimitExceededException: File report_437.zip too large (1024 MB)
+2025-01-25 22:53:33 WARNING [ClusterManager] - UnhealthyNodeWarning: node-17 is degraded
+2025-01-25 22:27:13 WARNING [StorageService] - LowDiskSpaceWarning: Volume /dev/sda1 almost full
+2025-01-25 08:48:18 ERROR [MathOperations] - ArithmeticException: / by zero in sendEmail at line 136
+2025-01-25 08:23:22 ERROR [DatabaseQuery] - SQLTimeoutException: Statement timed out waiting for the database after 15s
+2025-01-25 17:54:45 ERROR [RedisClient] - CacheEvictionException: Cache tokenCache could not remove stale entries
+2025-01-25 17:02:15 ERROR [ArchiveWriter] - BackupEncryptionException: Backup /var/log/session/user_29.csv could not be encrypted
+2025-01-25 21:44:13 WARNING [ResourceMonitor] - HighMemoryUsageWarning: RAM utilisation is high (49%)
+2025-01-25 20:40:56 WARNING [AuthService] - SessionExpirationWarning: Session 77622 will time out soon
+2025-01-25 11:14:45 ERROR [OrderService] - TransactionRollbackException: Rolled back transaction 56588 after commit failure
+2025-01-25 08:47:07 ERROR [BillingCalculator] - ArithmeticException: / by zero in resizeImage at line 265
+2025-01-25 10:40:33 ERROR [ImageProcessor] - OutOfMemoryError: Unable to allocate 64 MB: heap exhausted
+2025-01-26 00:02:56 WARNING [MemoryProfiler] - LargeObjectAllocationWarning: Very large object (2048 MB) created by thumbnailer
+2025-01-25 10:24:23 ERROR [Linker] - UndefinedReferenceException: Linking failed: symbol 'validateUser' referenced but not defined
+2025-01-25 23:08:44 WARNING [MemoryManager] - MemoryFragmentationWarning: Memory is highly fragmented (63%)
+2025-01-25 21:58:06 WARNING [ApiGateway] - RateLimitWarning: Client 50904 is close to its request quota
+2025-01-25 22:27:40 WARNING [StorageService] - LowDiskSpaceWarning: Volume /dev/nvme0n1p2 almost full
+2025-01-25 13:11:34 ERROR [HikariPool] - ConnectionPoolExhaustedException: All 56 pooled connections are in use
+2025-01-25 12:17:52 ERROR [Flyway] - MigrationFailedException: Upgrade script 51 could not be applied; migration aborted
+2025-01-25 17:57:39 ERROR [CacheManager] - CacheEvictionException: Cache productCache could not remove stale entries
+2025-01-25 22:41:00 WARNING [DistributedCache] - CacheCoherenceWarning: Cache copies of cache.ttl are out of sync
+2025-01-25 16:48:37 ERROR [DatabaseConnection] - DatabaseVersionMismatchException: Incompatible database engine version 1.5.9
+2025-01-25 15:42:13 ERROR [DatabaseMigration] - SchemaMigrationException: Schema change for products could not be applied
+2025-01-25 12:17:44 ERROR [Flyway] - MigrationFailedException: Upgrade script 17 could not be applied; migration aborted
+2025-01-25 17:13:32 ERROR [AccountService] - AccountLockedException: User bob79 cannot sign in until the account is unlocked
+2025-01-25 23:20:23 WARNING [ArchiveWriter] - BackupStorageWarning: Space for backups on /dev/sda1 is limited
+2025-01-25 11:40:42 ERROR [APIClient] - ApiAuthenticationException: Authentication with remote API auth-2.example.internal failed: key kms-key-879 expired or revoked
+2025-01-25 12:05:08 ERROR [BackupService] - FileCorruptionException: File /var/log/metrics/order_88.bak is damaged: CRC mismatch
+2025-01-25 13:11:00 ERROR [HikariPool] - ConnectionPoolExhaustedException: All 272 pooled connections are in use
+2025-01-25 09:41:22 ERROR [ReportService] - SQLException: SQL state 42000: malformed query against users
+2025-01-26 00:31:24 WARNING [NetworkManager] - BandwidthThrottling: Throughput capped at 226 Mbps
+2025-01-25 20:52:23 WARNING [HealthChecker] - ServerDownWarning: Lost contact with server web-6.example.internal
+2025-01-25 12:33:59 ERROR [SecurityManager] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-09-19)
+2025-01-25 15:13:09 ERROR [AccountService] - ProfileUpdateException: Profile of bob37 was not updated
+2025-01-25 18:34:12 ERROR [StorageService] - DataLossPotentialException: 421 records at risk of being lost
+2025-01-25 21:18:27 WARNING [LocalCache] - CacheMissWarning: Lookup of cache.ttl missed userCache
+2025-01-25 19:30:22 WARNING [SocketServer] - ConnectionResetWarning: Socket to mail-19.example.internal was reset
+2025-01-25 18:49:54 ERROR [Gateway] - ApiVersionMismatchException: Server rejected request: unsupported api version 12.3.5
+2025-01-25 17:54:22 ERROR [CacheManager] - CacheEvictionException: Cache sessionCache could not remove stale entries
+2025-01-25 16:47:44 ERROR [SchemaManager] - DatabaseVersionMismatchException: Incompatible database engine version 11.5.16
+2025-01-25 13:12:40 ERROR [RedisClient] - ConnectionPoolExhaustedException: All 284 pooled connections are in use
+2025-01-25 10:24:34 ERROR [Linker] - UndefinedReferenceException: Linking failed: symbol 'createUser' referenced but not defined
+2025-01-25 13:38:49 ERROR [NetworkManager] - NetworkInterfaceNotFoundException: Cannot bind to interface eth1: interface does not exist
+2025-01-25 21:17:52 WARNING [CDN] - CacheMissWarning: Lookup of server.port missed pageCache
+2025-01-25 14:59:44 ERROR [Gateway] - InvalidRequestException: Bad request to /api/v1/metricss: 'address' is malformed
+2025-01-25 09:28:59 ERROR [WorkerManager] - ThreadLimitExceededException: Thread count 423 hit the configured ceiling
+2025-01-25 13:01:03 ERROR [MessageConsumer] - MessageDeserializationException: Could not decode payload of message 97425
+2025-01-26 00:30:07 WARNING [CDN] - BandwidthThrottling: Throughput capped at 254 Mbps
+2025-01-25 08:24:23 ERROR [OrderRepository] - SQLTimeoutException: Statement timed out waiting for the database after 90s
+2025-01-25 14:05:12 ERROR [LoginService] - InvalidCredentialsException: Credentials supplied by bob54 were rejected
+2025-01-25 16:47:40 ERROR [SchemaManager] - DatabaseVersionMismatchException: Incompatible database engine version 9.7.18
+2025-01-25 20:27:01 WARNING [ResourceMonitor] - HighCPUUsageWarning: Processor load high (24%)
+2025-01-25 13:36:31 ERROR [NetConfig] - NetworkInterfaceNotFoundException: Cannot bind to interface tun0: interface does not exist
+2025-01-25 18:07:22 ERROR [SettingsService] - ConfigurationParseException: Malformed settings in config/order.yml
+2025-01-25 09:55:50 ERROR [APIHandler] - HttpClientErrorException: Remote endpoint https://api.example.com/v2/reports/4116 returned HTTP 422
+2025-01-25 22:40:24 WARNING [DistributedCache] - CacheCoherenceWarning: Cache copies of log.level are out of sync
+2025-01-25 20:26:37 WARNING [NodeAgent] - HighCPUUsageWarning: Processor load high (45%)
+2025-01-25 10:25:42 ERROR [Linker] - UndefinedReferenceException: Linking failed: symbol 'flushQueue' referenced but not defined
+2025-01-25 13:25:39 ERROR [AccountService] - DuplicateUserException: Signup rejected: account for alice87@example.com is already registered
+2025-01-25 21:17:48 WARNING [CDN] - CacheMissWarning: Lookup of log.level missed pageCache
+2025-01-25 16:07:15 ERROR [QuotaManager] - FileSystemQuotaExceededException: Storage limit for erin13 on /var is used up
+2025-01-25 15:14:36 ERROR [AccountService] - ProfileUpdateException: Profile of alice67 was not updated
+2025-01-25 14:19:35 ERROR [UploadService] - FileSizeLimitExceededException: File metrics_266.png too large (2048 MB)
+2025-01-25 09:14:16 ERROR [SecurityManager] - AccessDeniedException: Access to /var/lib/order/user_5.dat denied for user alice16
+2025-01-25 08:35:56 ERROR [SessionManager] - NullPointerException: Attempted to read field 'userId' of a null object
+2025-01-25 21:58:24 WARNING [APIClient] - RateLimitWarning: Client 40637 is close to its request quota
+2025-01-25 13:00:51 ERROR [RpcServer] - MessageDeserializationException: Could not decode payload of message 92590
+2025-01-25 13:23:45 ERROR [SignupService] - DuplicateUserException: Signup rejected: account for bob94@example.com is already registered
+2025-01-25 13:35:49 ERROR [NetConfig] - NetworkInterfaceNotFoundException: Cannot bind to interface bond0: interface does not exist
+2025-01-25 16:35:22 ERROR [AuthService] - SessionHijackingException: Session 11844 presented by unexpected client 10.193.174.42
+2025-01-25 09:16:42 ERROR [FileSystem] - AccessDeniedException: Access to /var/lib/session/order_56.json denied for user alice36
+2025-01-26 00:01:47 WARNING [MemoryProfiler] - LargeObjectAllocationWarning: Very large object (512 MB) created by api-server
+2025-01-25 13:51:20 ERROR [ClusterManager] - ConfigurationVersionMismatchException: Expected config format 1.5.4 but found 13.9.16
+2025-01-25 20:39:22 WARNING [WebServer] - SessionExpirationWarning: Session 86340 will time out soon
+2025-01-25 15:40:17 ERROR [DatabaseMigration] - SchemaMigrationException: Schema change for sessions could not be applied
+2025-01-25 15:13:16 ERROR [ProfileService] - ProfileUpdateException: Profile of frank46 was not updated
+2025-01-25 08:46:27 ERROR [BillingCalculator] - ArithmeticException: / by zero in sendEmail at line 24
+2025-01-25 19:45:26 WARNING [RequestValidator] - ValidationWarning: Value for currency looks invalid and was ignored
+2025-01-25 18:52:45 ERROR [APIClient] - ApiVersionMismatchException: Server rejected request: unsupported api version 15.5.13
+2025-01-25 21:31:25 WARNING [QueryMonitor] - SlowQueryWarning: Statement against products ran longer than expected (3000 ms)
+2025-01-25 14:04:44 ERROR [AuthService] - InvalidCredentialsException: Credentials supplied by carol41 were rejected
+2025-01-25 13:25:20 ERROR [UserManager] - DuplicateUserException: Signup rejected: account for alice48@example.com is already registered
+2025-01-25 09:27:12 ERROR [ThreadPool] - ThreadLimitExceededException: Thread count 154 hit the configured ceiling
+2025-01-25 10:11:44 ERROR [KafkaProducer] - EventPublishException: Could not deliver event 20668 to inventory.changed: broker unavailable
+2025-01-25 20:13:27 WARNING [ReconciliationJob] - DataInconsistencyWarning: Inconsistent data detected for record 35558
+2025-01-25 10:10:33 ERROR [EventBus] - EventPublishException: Could not deliver event 72533 to inventory.changed: broker unavailable
+2025-01-25 14:05:45 ERROR [LoginService] - InvalidCredentialsException: Credentials supplied by frank97 were rejected
+2025-01-25 12:18:57 ERROR [DatabaseMigration] - MigrationFailedException: Upgrade script 34 could not be applied; migration aborted
+2025-01-25 23:34:12 WARNING [VoipService] - PacketLossWarning: Packets to web-8.example.internal are being lost
+2025-01-25 17:57:10 ERROR [RedisClient] - CacheEvictionException: Cache userCache could not remove stale entries
+2025-01-25 15:54:23 ERROR [SecurityFilter] - UnauthorizedAccessException: Access to admin endpoint /api/v2/sessions blocked for alice28
+2025-01-25 22:54:08 WARNING [ClusterManager] - UnhealthyNodeWarning: node-29 is degraded
+2025-01-25 09:54:45 ERROR [APIHandler] - HttpClientErrorException: Remote endpoint https://api.example.com/v1/users/7483 returned HTTP 405
+2025-01-25 09:13:43 ERROR [SecurityManager] - AccessDeniedException: Access to /var/data/user/user_29.bak denied for user carol82
+2025-01-25 17:41:44 ERROR [UploadService] - VirusScanException: File cart_790.png flagged as infected
+2025-01-25 16:48:13 ERROR [DatabaseConnection] - DatabaseVersionMismatchException: Incompatible database engine version 3.2.19
+2025-01-25 19:30:36 WARNING [NetworkProxy] - ConnectionResetWarning: Socket to api-4.example.internal was reset
+2025-01-25 10:40:01 ERROR [ImageProcessor] - OutOfMemoryError: Unable to allocate 256 MB: heap exhausted
+2025-01-25 23:19:24 WARNING [StorageService] - BackupStorageWarning: Space for backups on /dev/sda1 is limited
+2025-01-25 16:07:43 ERROR [FileSystem] - FileSystemQuotaExceededException: Storage limit for carol18 on /mnt/data is used up
+2025-01-25 11:27:47 ERROR [ConfigLoader] - InvalidConfigurationException: Setting db.url=null is not allowed
+2025-01-25 09:27:40 ERROR [ThreadPool] - ThreadLimitExceededException: Thread count 202 hit the configured ceiling
+2025-01-25 23:50:05 WARNING [TrafficManager] - TrafficImbalanceWarning: Traffic skewed toward node-29
+2025-01-25 13:37:07 ERROR [VpnService] - NetworkInterfaceNotFoundException: Cannot bind to interface tun0: interface does not exist
+2025-01-25 23:35:51 WARNING [VoipService] - PacketLossWarning: Packets to auth-2.example.internal are being lost
+2025-01-25 12:04:53 ERROR [ArchiveReader] - FileCorruptionException: File /var/lib/export/metrics_33.csv is damaged: CRC mismatch
+2025-01-25 19:02:43 ERROR [WebhookHandler] - EventHandlerException: Error in handler processing event StockLow
+2025-01-25 08:11:43 ERROR [ReportExporter] - FileNotFoundException: Could not locate /var/data/order/cart_34.json: no such file or directory
+2025-01-25 15:12:51 ERROR [UserManager] - ProfileUpdateException: Profile of frank12 was not updated
+2025-01-25 08:25:46 ERROR [OrderRepository] - SQLTimeoutException: Statement timed out waiting for the database after 120s
+2025-01-25 10:12:00 ERROR [NotificationPublisher] - EventPublishException: Could not deliver event 91553 to orders.created: broker unavailable
+2025-01-25 13:25:30 ERROR [AccountService] - DuplicateUserException: Signup rejected: account for carol19@example.com is already registered
+2025-01-25 12:46:12 ERROR [ImageProcessor] - UnsupportedFormatException: Format .webp is not supported by this importer
+2025-01-25 15:55:09 ERROR [SecurityFilter] - UnauthorizedAccessException: Access to admin endpoint /api/v3/sessions blocked for alice60
+2025-01-25 14:45:28 ERROR [EmailService] - SMTPAuthenticationException: Mail server cache-14.example.internal refused login for sender alice85@example.com
+2025-01-25 11:52:57 ERROR [TaskScheduler] - RejectedExecutionException: Cannot submit job 55353: work queue capacity 264 reached
+2025-01-25 20:12:17 WARNING [ReconciliationJob] - DataInconsistencyWarning: Inconsistent data detected for record 80856
+2025-01-25 18:36:35 ERROR [ReplicationService] - DataLossPotentialException: 271 records at risk of being lost
+2025-01-25 08:09:40 ERROR [ConfigLoader] - FileNotFoundException: Could not locate /var/log/invoice/order_28.dat: no such file or directory
+2025-01-25 16:09:39 ERROR [FileSystem] - FileSystemQuotaExceededException: Storage limit for bob66 on /dev/sda1 is used up
+2025-01-25 15:26:35 ERROR [CacheManager] - CacheInitializationException: Startup of cache layer userCache failed
+2025-01-25 08:22:34 ERROR [OrderRepository] - SQLTimeoutException: Statement timed out waiting for the database after 30s
+2025-01-25 12:34:29 ERROR [SecurityManager] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-03-22)
+2025-01-26 00:15:44 WARNING [APIHandler] - DeprecatedEndpointWarning: /api/v3/invoices is scheduled for removal
+2025-01-25 09:14:34 ERROR [SecurityManager] - AccessDeniedException: Access to /var/log/user/session_22.log denied for user dave24
+2025-01-25 15:13:36 ERROR [AccountService] - ProfileUpdateException: Profile of frank36 was not updated
+2025-01-25 11:12:57 ERROR [TransactionManager] - TransactionRollbackException: Rolled back transaction 78656 after commit failure
+2025-01-25 17:25:53 ERROR [ReportRenderer] - TemplateRenderingException: Rendering of reset_password.html aborted
+2025-01-25 12:59:47 ERROR [KafkaConsumer] - MessageDeserializationException: Could not decode payload of message 79067
+2025-01-25 17:55:48 ERROR [RedisClient] - CacheEvictionException: Cache productCache could not remove stale entries
+2025-01-25 19:02:29 ERROR [WebhookHandler] - EventHandlerException: Error in handler processing event OrderCreated
+2025-01-25 21:57:48 WARNING [RateLimiter] - RateLimitWarning: Client 13290 is close to its request quota
+2025-01-25 15:40:59 ERROR [DatabaseMigration] - SchemaMigrationException: Schema change for audit_log could not be applied
+2025-01-25 23:07:43 WARNING [Allocator] - MemoryFragmentationWarning: Memory is highly fragmented (23%)
+2025-01-25 11:51:45 ERROR [TaskScheduler] - RejectedExecutionException: Cannot submit job 39317: work queue capacity 343 reached
+2025-01-25 19:43:39 WARNING [FormHandler] - ValidationWarning: Value for status looks invalid and was ignored
+2025-01-25 11:51:38 ERROR [JobQueue] - RejectedExecutionException: Cannot submit job 35919: work queue capacity 213 reached
+2025-01-25 14:33:16 ERROR [DatabaseQuery] - DeadlockException: Lock wait cycle detected between transactions 56183 and 74759
+2025-01-25 08:24:00 ERROR [OrderRepository] - SQLTimeoutException: Statement timed out waiting for the database after 15s
+2025-01-25 21:57:09 WARNING [RateLimiter] - RateLimitWarning: Client 84499 is close to its request quota
+2025-01-25 20:51:21 WARNING [LoadBalancer] - ServerDownWarning: Lost contact with server web-1.example.internal
+2025-01-25 20:53:47 WARNING [HealthChecker] - ServerDownWarning: Lost contact with server auth-17.example.internal
+2025-01-25 20:38:13 WARNING [AuthService] - SessionExpirationWarning: Session 12801 will time out soon
+2025-01-25 17:00:52 ERROR [BackupService] - BackupEncryptionException: Backup /var/log/export/order_47.csv could not be encrypted
+2025-01-25 20:38:16 WARNING [AuthService] - SessionExpirationWarning: Session 72075 will time out soon
+2025-01-25 20:25:41 WARNING [NodeAgent] - HighCPUUsageWarning: Processor load high (34%)
+2025-01-25 15:55:27 ERROR [AdminController] - UnauthorizedAccessException: Access to admin endpoint /api/v1/sessions blocked for erin2
+2025-01-25 21:06:08 WARNING [JVM] - MemoryLeakWarning: Retained memory keeps rising in worker-3
+2025-01-25 15:54:44 ERROR [ApiGateway] - UnauthorizedAccessException: Access to admin endpoint /api/v2/reports blocked for carol18
+2025-01-25 22:56:26 WARNING [ClusterManager] - UnhealthyNodeWarning: node-20 is degraded
+2025-01-25 15:00:07 ERROR [Gateway] - InvalidRequestException: Bad request to /api/v1/invoices: 'createdAt' is malformed
+2025-01-25 21:57:35 WARNING [RateLimiter] - RateLimitWarning: Client 79341 is close to its request quota
+2025-01-25 16:08:48 ERROR [QuotaManager] - FileSystemQuotaExceededException: Storage limit for carol2 on /dev/nvme0n1p2 is used up
+2025-01-25 12:59:40 ERROR [KafkaConsumer] - MessageDeserializationException: Could not decode payload of message 65627
+2025-01-25 11:00:58 ERROR [FileSystem] - IOException: I/O error reading from /var/log/user/export_17.csv
+2025-01-25 12:32:50 ERROR [HttpsClient] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-02-20)
+2025-01-25 19:17:58 WARNING [MemoryManager] - MemoryLowWarning: Only 69% of memory still available
+2025-01-25 22:09:38 WARNING [BackupService] - BackupIncompleteWarning: Nightly backup 8218 did not cover all files
+2025-01-25 12:47:57 ERROR [DocumentImporter] - UnsupportedFormatException: Format .avif is not supported by this importer
+2025-01-25 19:30:46 WARNING [NetworkProxy] - ConnectionResetWarning: Socket to auth-18.example.internal was reset
+2025-01-25 10:09:53 ERROR [KafkaProducer] - EventPublishException: Could not deliver event 77552 to payments.settled: broker unavailable
+2025-01-25 13:53:32 ERROR [ConfigLoader] - ConfigurationVersionMismatchException: Expected config format 7.2.16 but found 13.0.9
+2025-01-25 08:47:02 ERROR [StatsAggregator] - ArithmeticException: / by zero in loadConfig at line 347
+2025-01-25 08:34:40 ERROR [SessionManager] - NullPointerException: Attempted to read field 'currency' of a null object
+2025-01-25 11:26:55 ERROR [AppBootstrap] - InvalidConfigurationException: Setting queue.size=9999999 is not allowed
+2025-01-25 20:38:22 WARNING [WebServer] - SessionExpirationWarning: Session 66382 will time out soon
+2025-01-26 00:03:32 WARNING [JVM] - LargeObjectAllocationWarning: Very large object (512 MB) created by api-server
+2025-01-25 23:47:48 WARNING [Gateway] - TrafficImbalanceWarning: Traffic skewed toward node-16
+2025-01-25 21:05:02 WARNING [JVM] - MemoryLeakWarning: Retained memory keeps rising in indexer
+2025-01-25 10:37:51 ERROR [ImageProcessor] - OutOfMemoryError: Unable to allocate 128 MB: heap exhausted
+2025-01-26 00:02:41 WARNING [JVM] - LargeObjectAllocationWarning: Very large object (1024 MB) created by worker-3
+2025-01-25 22:40:00 WARNING [DistributedCache] - CacheCoherenceWarning: Cache copies of smtp.host are out of sync
+2025-01-25 19:05:10 ERROR [EventDispatcher] - EventHandlerException: Error in handler processing event InvoiceSent
+2025-01-25 17:12:53 ERROR [AccountService] - AccountLockedException: User bob83 cannot sign in until the account is unlocked
+2025-01-25 13:53:03 ERROR [ConfigSync] - ConfigurationVersionMismatchException: Expected config format 8.0.18 but found 6.9.8
+2025-01-26 00:17:30 WARNING [APIHandler] - DeprecatedEndpointWarning: /api/v3/metricss is scheduled for removal
+2025-01-25 09:01:38 ERROR [DateParser] - ParseException: Failed to parse input near position 80: unexpected character
+2025-01-25 17:40:37 ERROR [UploadService] - VirusScanException: File export_373.docx flagged as infected
+2025-01-25 18:07:32 ERROR [SettingsService] - ConfigurationParseException: Malformed settings in config/cart.ini
+2025-01-25 09:29:00 ERROR [WorkerManager] - ThreadLimitExceededException: Thread count 475 hit the configured ceiling
+2025-01-25 22:41:56 WARNING [CacheManager] - CacheCoherenceWarning: Cache copies of auth.issuer are out of sync
+2025-01-25 18:21:47 ERROR [ProvisioningService] - UserProvisioningException: New user bob44 was not provisioned
+2025-01-25 10:51:28 ERROR [PaymentGateway] - SocketTimeoutException: No response from mail-12.example.internal within 60000 ms on socket read
+2025-01-26 00:01:30 WARNING [MemoryProfiler] - LargeObjectAllocationWarning: Very large object (4096 MB) created by api-server
+2025-01-25 09:56:28 ERROR [WebhookSender] - HttpClientErrorException: Remote endpoint https://api.example.com/v2/orders/1372 returned HTTP 422
+2025-01-25 16:20:32 ERROR [EnvLoader] - MissingConfigurationException: No value configured for db.url
+2025-01-25 10:39:29 ERROR [BatchJob] - OutOfMemoryError: Unable to allocate 512 MB: heap exhausted
+2025-01-25 17:01:06 ERROR [BackupService] - BackupEncryptionException: Backup /var/data/session/user_91.json could not be encrypted
+2025-01-25 12:05:37 ERROR [BackupService] - FileCorruptionException: File /var/lib/invoice/order_42.bak is damaged: CRC mismatch
+2025-01-25 17:26:19 ERROR [ReportRenderer] - TemplateRenderingException: Rendering of invoice.html aborted
+2025-01-25 21:44:42 WARNING [ResourceMonitor] - HighMemoryUsageWarning: RAM utilisation is high (90%)
+2025-01-25 08:36:28 ERROR [UserAuthenticator] - NullPointerException: Attempted to read field 'userId' of a null object
+2025-01-25 14:59:03 ERROR [RequestValidator] - InvalidRequestException: Bad request to /api/v2/users: 'amount' is malformed
+2025-01-25 15:26:18 ERROR [AppBootstrap] - CacheInitializationException: Startup of cache layer sessionCache failed
+2025-01-25 20:25:52 WARNING [SystemMonitor] - HighCPUUsageWarning: Processor load high (52%)
+2025-01-25 21:32:55 WARNING [OrderRepository] - SlowQueryWarning: Statement against sessions ran longer than expected (3000 ms)
+2025-01-25 23:22:26 WARNING [BackupService] - BackupStorageWarning: Space for backups on /var is limited
+2025-01-25 17:01:26 ERROR [ArchiveWriter] - BackupEncryptionException: Backup /var/data/cart/export_43.csv could not be encrypted
+2025-01-25 17:15:24 ERROR [AuthService] - AccountLockedException: User bob80 cannot sign in until the account is unlocked
+2025-01-25 23:35:29 WARNING [NetworkMonitor] - PacketLossWarning: Packets to web-1.example.internal are being lost
+2025-01-25 20:51:13 WARNING [HealthChecker] - ServerDownWarning: Lost contact with server db-14.example.internal
+2025-01-25 10:40:37 ERROR [JVM] - OutOfMemoryError: Unable to allocate 1024 MB: heap exhausted
+2025-01-25 08:58:47 ERROR [InputParser] - ParseException: Failed to parse input near position 284: unexpected character
+2025-01-25 11:51:46 ERROR [TaskScheduler] - RejectedExecutionException: Cannot submit job 50462: work queue capacity 405 reached
+2025-01-25 16:23:15 ERROR [EnvLoader] - MissingConfigurationException: No value configured for server.port
+2025-01-25 08:11:07 ERROR [FileProcessor] - FileNotFoundException: Could not locate /var/lib/user/invoice_95.csv: no such file or directory
+2025-01-25 08:35:00 ERROR [UserAuthenticator] - NullPointerException: Attempted to read field 'address' of a null object
+2025-01-25 17:00:34 ERROR [BackupService] - BackupEncryptionException: Backup /var/data/payment/metrics_24.bak could not be encrypted
+2025-01-25 18:36:59 ERROR [ReplicationService] - DataLossPotentialException: 183 records at risk of being lost
+2025-01-25 11:25:43 ERROR [AppBootstrap] - InvalidConfigurationException: Setting cache.ttl=9999999 is not allowed
+2025-01-26 00:31:14 WARNING [CDN] - BandwidthThrottling: Throughput capped at 111 Mbps
+2025-01-25 12:47:06 ERROR [MediaConverter] - UnsupportedFormatException: Format .heic is not supported by this importer
+2025-01-25 21:58:49 WARNING [ApiGateway] - RateLimitWarning: Client 76517 is close to its request quota
+2025-01-25 09:01:34 ERROR [ConfigParser] - ParseException: Failed to parse input near position 254: unexpected character
+2025-01-25 19:01:36 ERROR [EventBus] - EventHandlerException: Error in handler processing event StockLow
+2025-01-25 14:04:39 ERROR [AuthService] - InvalidCredentialsException: Credentials supplied by alice89 were rejected
+2025-01-25 09:42:39 ERROR [DataAccess] - SQLException: SQL state 42000: malformed query against invoices
+2025-01-25 14:04:06 ERROR [AuthService] - InvalidCredentialsException: Credentials supplied by bob37 were rejected
+2025-01-25 15:00:13 ERROR [RequestValidator] - InvalidRequestException: Bad request to /api/v2/orders: 'amount' is malformed
+2025-01-25 19:56:35 WARNING [CacheManager] - CacheEvictionWarning: 154 items evicted from productCache
+2025-01-25 12:19:36 ERROR [DatabaseMigration] - MigrationFailedException: Upgrade script 50 could not be applied; migration aborted
+2025-01-25 10:50:17 ERROR [PaymentGateway] - SocketTimeoutException: No response from mail-11.example.internal within 30000 ms on socket read
+2025-01-25 09:14:13 ERROR [FileSystem] - AccessDeniedException: Access to /var/data/metrics/cart_60.json denied for user carol11
+2025-01-25 08:11:46 ERROR [FileProcessor] - FileNotFoundException: Could not locate /var/lib/payment/user_69.bak: no such file or directory
+2025-01-25 18:35:23 ERROR [ReplicationService] - DataLossPotentialException: 76 records at risk of being lost
+2025-01-25 12:46:17 ERROR [DocumentImporter] - UnsupportedFormatException: Format .tiff is not supported by this importer
+2025-01-25 13:11:23 ERROR [RedisClient] - ConnectionPoolExhaustedException: All 166 pooled connections are in use
+2025-01-25 09:42:34 ERROR [DatabaseQuery] - SQLException: SQL state 42000: malformed query against users
+2025-01-25 17:55:26 ERROR [CacheManager] - CacheEvictionException: Cache userCache could not remove stale entries
+2025-01-25 08:10:39 ERROR [FileProcessor] - FileNotFoundException: Could not locate /var/lib/order/payment_90.dat: no such file or directory
+2025-01-25 17:41:19 ERROR [AttachmentHandler] - VirusScanException: File order_17.pdf flagged as infected
+2025-01-26 00:15:19 WARNING [ApiGateway] - DeprecatedEndpointWarning: /api/v3/reports is scheduled for removal
+2025-01-25 16:21:19 ERROR [AppBootstrap] - MissingConfigurationException: No value configured for cache.ttl
+2025-01-25 21:55:02 WARNING [APIClient] - RateLimitWarning: Client 83108 is close to its request quota
+2025-01-25 16:21:54 ERROR [AppBootstrap] - MissingConfigurationException: No value configured for auth.issuer
+2025-01-25 14:58:26 ERROR [APIHandler] - InvalidRequestException: Bad request to /api/v3/exports: 'amount' is malformed
+2025-01-25 13:50:22 ERROR [ConfigLoader] - ConfigurationVersionMismatchException: Expected config format 6.2.13 but found 4.9.19
+2025-01-25 19:42:42 WARNING [FormHandler] - ValidationWarning: Value for address looks invalid and was ignored
+2025-01-25 11:41:12 ERROR [APIClient] - ApiAuthenticationException: Authentication with remote API web-1.example.internal failed: key kms-key-338 expired or revoked
+2025-01-25 21:43:30 WARNING [NodeAgent] - HighMemoryUsageWarning: RAM utilisation is high (37%)
+2025-01-25 10:23:09 ERROR [Compiler] - UndefinedReferenceException: Linking failed: symbol 'loadConfig' referenced but not defined
+2025-01-25 09:30:21 ERROR [ThreadPool] - ThreadLimitExceededException: Thread count 272 hit the configured ceiling
+2025-01-25 11:40:14 ERROR [ExternalService] - ApiAuthenticationException: Authentication with remote API mail-17.example.internal failed: key kms-key-500 expired or revoked
+2025-01-25 14:21:06 ERROR [FileProcessor] - FileSizeLimitExceededException: File report_477.png too large (64 MB)
+2025-01-25 15:15:04 ERROR [UserManager] - ProfileUpdateException: Profile of alice75 was not updated
+2025-01-25 23:48:45 WARNING [TrafficManager] - TrafficImbalanceWarning: Traffic skewed toward node-22
+2025-01-25 19:31:57 WARNING [NetworkProxy] - ConnectionResetWarning: Socket to db-18.example.internal was reset
+2025-01-25 19:04:13 ERROR [EventDispatcher] - EventHandlerException: Error in handler processing event OrderCreated
+2025-01-25 19:44:56 WARNING [RequestValidator] - ValidationWarning: Value for status looks invalid and was ignored
+2025-01-25 13:38:32 ERROR [NetworkManager] - NetworkInterfaceNotFoundException: Cannot bind to interface tun0: interface does not exist
+2025-01-25 13:11:56 ERROR [RedisClient] - ConnectionPoolExhaustedException: All 330 pooled connections are in use
+2025-01-25 20:25:02 WARNING [SystemMonitor] - HighCPUUsageWarning: Processor load high (54%)
+2025-01-25 14:32:30 ERROR [LockManager] - DeadlockException: Lock wait cycle detected between transactions 26658 and 82716
+2025-01-26 00:03:59 WARNING [Allocator] - LargeObjectAllocationWarning: Very large object (2048 MB) created by indexer
+2025-01-25 08:46:01 ERROR [MathOperations] - ArithmeticException: / by zero in encryptData at line 319
+2025-01-25 11:14:29 ERROR [OrderService] - TransactionRollbackException: Rolled back transaction 41073 after commit failure
+2025-01-25 15:00:32 ERROR [Gateway] - InvalidRequestException: Bad request to /api/v3/invoices: 'address' is malformed
+2025-01-25 08:23:03 ERROR [DatabaseConnection] - SQLTimeoutException: Statement timed out waiting for the database after 15s
+2025-01-25 11:02:08 ERROR [DiskWriter] - IOException: I/O error reading from /var/log/invoice/payment_82.json
+2025-01-25 19:59:14 WARNING [LocalCache] - CacheEvictionWarning: 214 items evicted from pageCache
+2025-01-25 09:56:17 ERROR [WebhookSender] - HttpClientErrorException: Remote endpoint https://api.example.com/v2/payments/9887 returned HTTP 409
+2025-01-25 11:28:16 ERROR [ConfigLoader] - InvalidConfigurationException: Setting auth.issuer=null is not allowed
+2025-01-25 18:09:13 ERROR [YamlParser] - ConfigurationParseException: Malformed settings in config/session.yaml
+2025-01-25 10:11:03 ERROR [KafkaProducer] - EventPublishException: Could not deliver event 24786 to orders.created: broker unavailable
+2025-01-25 14:45:48 ERROR [EmailService] - SMTPAuthenticationException: Mail server cache-20.example.internal refused login for sender bob34@example.com
+2025-01-25 21:06:23 WARNING [MemoryProfiler] - MemoryLeakWarning: Retained memory keeps rising in thumbnailer
+2025-01-25 18:37:57 ERROR [WriteAheadLog] - DataLossPotentialException: 450 records at risk of being lost
+2025-01-25 10:23:38 ERROR [Compiler] - UndefinedReferenceException: Linking failed: symbol 'computeTotal' referenced but not defined
+2025-01-26 00:30:34 WARNING [CDN] - BandwidthThrottling: Throughput capped at 65 Mbps
+2025-01-25 09:42:33 ERROR [DatabaseQuery] - SQLException: SQL state 42000: malformed query against audit_log
+2025-01-25 12:19:53 ERROR [Flyway] - MigrationFailedException: Upgrade script 56 could not be applied; migration aborted
+2025-01-25 17:13:11 ERROR [AuthService] - AccountLockedException: User alice11 cannot sign in until the account is unlocked
+2025-01-25 13:11:51 ERROR [DatabaseConnection] - ConnectionPoolExhaustedException: All 337 pooled connections are in use
+2025-01-25 20:52:36 WARNING [ClusterManager] - ServerDownWarning: Lost contact with server auth-8.example.internal
+2025-01-25 22:25:09 WARNING [DiskMonitor] - LowDiskSpaceWarning: Volume /dev/sda1 almost full
+2025-01-25 12:16:56 ERROR [DatabaseMigration] - MigrationFailedException: Upgrade script 47 could not be applied; migration aborted
+2025-01-25 12:18:49 ERROR [Flyway] - MigrationFailedException: Upgrade script 43 could not be applied; migration aborted
+2025-01-25 10:39:34 ERROR [JVM] - OutOfMemoryError: Unable to allocate 750 MB: heap exhausted
+2025-01-25 23:50:35 WARNING [TrafficManager] - TrafficImbalanceWarning: Traffic skewed toward node-5
+2025-01-25 13:24:31 ERROR [SignupService] - DuplicateUserException: Signup rejected: account for dave79@example.com is already registered
+2025-01-25 17:43:00 ERROR [UploadService] - VirusScanException: File session_920.exe flagged as infected
+2025-01-25 11:01:41 ERROR [FileSystem] - IOException: I/O error reading from /var/lib/order/invoice_21.dat
+2025-01-25 16:10:46 ERROR [QuotaManager] - FileSystemQuotaExceededException: Storage limit for erin30 on /dev/nvme0n1p2 is used up
+2025-01-25 16:34:53 ERROR [SessionManager] - SessionHijackingException: Session 17824 presented by unexpected client 10.148.120.63
+2025-01-25 20:40:27 WARNING [AuthService] - SessionExpirationWarning: Session 73377 will time out soon
+2025-01-25 23:21:07 WARNING [ArchiveWriter] - BackupStorageWarning: Space for backups on /dev/nvme0n1p2 is limited
+2025-01-25 10:39:10 ERROR [BatchJob] - OutOfMemoryError: Unable to allocate 64 MB: heap exhausted
+2025-01-25 20:25:17 WARNING [SystemMonitor] - HighCPUUsageWarning: Processor load high (24%)
+2025-01-25 08:25:15 ERROR [DatabaseQuery] - SQLTimeoutException: Statement timed out waiting for the database after 60s
+2025-01-25 18:08:57 ERROR [SettingsService] - ConfigurationParseException: Malformed settings in config/export.yml
+2025-01-25 12:34:21 ERROR [HttpsClient] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-02-17)
+2025-01-25 14:21:02 ERROR [AttachmentHandler] - FileSizeLimitExceededException: File export_174.pdf too large (2048 MB)
+2025-01-25 15:27:39 ERROR [AppBootstrap] - CacheInitializationException: Startup of cache layer productCache failed
+2025-01-25 09:15:09 ERROR [FileSystem] - AccessDeniedException: Access to /var/log/report/user_31.csv denied for user dave37
+2025-01-25 20:39:02 WARNING [AuthService] - SessionExpirationWarning: Session 11708 will time out soon
+2025-01-25 14:18:30 ERROR [AttachmentHandler] - FileSizeLimitExceededException: File report_749.png too large (2048 MB)
+2025-01-25 17:26:46 ERROR [TemplateEngine] - TemplateRenderingException: Rendering of weekly_report.md aborted
+2025-01-25 10:09:07 ERROR [EventBus] - EventPublishException: Could not deliver event 95217 to audit.events: broker unavailable
+2025-01-25 13:24:24 ERROR [SignupService] - DuplicateUserException: Signup rejected: account for dave97@example.com is already registered
+2025-01-25 17:00:48 ERROR [ArchiveWriter] - BackupEncryptionException: Backup /var/log/order/user_59.dat could not be encrypted
+2025-01-25 11:12:08 ERROR [TransactionManager] - TransactionRollbackException: Rolled back transaction 83354 after commit failure
+2025-01-25 22:55:59 WARNING [ClusterManager] - UnhealthyNodeWarning: node-31 is degraded
+2025-01-25 21:43:07 WARNING [SystemMonitor] - HighMemoryUsageWarning: RAM utilisation is high (48%)
+2025-01-25 15:52:29 ERROR [ApiGateway] - UnauthorizedAccessException: Access to admin endpoint /api/v2/exports blocked for erin4
+2025-01-25 11:51:33 ERROR [Executor] - RejectedExecutionException: Cannot submit job 6128: work queue capacity 425 reached
+2025-01-25 15:28:54 ERROR [RedisClient] - CacheInitializationException: Startup of cache layer sessionCache failed
+2025-01-25 16:23:35 ERROR [AppBootstrap] - MissingConfigurationException: No value configured for db.url
+2025-01-25 10:39:30 ERROR [JVM] - OutOfMemoryError: Unable to allocate 128 MB: heap exhausted
+2025-01-25 23:48:10 WARNING [LoadBalancer] - TrafficImbalanceWarning: Traffic skewed toward node-32
+2025-01-25 12:05:29 ERROR [BackupService] - FileCorruptionException: File /var/lib/invoice/order_44.csv is damaged: CRC mismatch
+2025-01-25 19:04:43 ERROR [WebhookHandler] - EventHandlerException: Error in handler processing event UserSignedUp
+2025-01-25 09:26:58 ERROR [ThreadPool] - ThreadLimitExceededException: Thread count 121 hit the configured ceiling
+2025-01-25 23:20:06 WARNING [StorageService] - BackupStorageWarning: Space for backups on /backup is limited
+2025-01-25 12:46:41 ERROR [ImageProcessor] - UnsupportedFormatException: Format .jxl is not supported by this importer
+2025-01-25 16:47:07 ERROR [AppBootstrap] - DatabaseVersionMismatchException: Incompatible database engine version 13.3.5
+2025-01-25 11:13:18 ERROR [OrderService] - TransactionRollbackException: Rolled back transaction 46197 after commit failure
+2025-01-26 00:01:07 WARNING [JVM] - LargeObjectAllocationWarning: Very large object (750 MB) created by indexer
+2025-01-25 16:20:03 ERROR [ConfigLoader] - MissingConfigurationException: No value configured for db.url
+2025-01-25 09:28:01 ERROR [WorkerManager] - ThreadLimitExceededException: Thread count 233 hit the configured ceiling
+2025-01-25 08:59:50 ERROR [DateParser] - ParseException: Failed to parse input near position 485: unexpected character
+2025-01-26 00:16:51 WARNING [ApiGateway] - DeprecatedEndpointWarning: /api/v2/payments is scheduled for removal
+2025-01-25 23:07:12 WARNING [Allocator] - MemoryFragmentationWarning: Memory is highly fragmented (43%)
+2025-01-25 15:41:49 ERROR [Liquibase] - SchemaMigrationException: Schema change for audit_log could not be applied
+2025-01-25 20:13:51 WARNING [ReplicationService] - DataInconsistencyWarning: Inconsistent data detected for record 40088
+2025-01-25 17:40:22 ERROR [VirusScanner] - VirusScanException: File user_73.png flagged as infected
+2025-01-25 12:32:42 ERROR [SecurityManager] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-02-28)
+2025-01-25 13:50:07 ERROR [ConfigSync] - ConfigurationVersionMismatchException: Expected config format 10.9.14 but found 5.1.4
+2025-01-25 20:13:10 WARNING [ReconciliationJob] - DataInconsistencyWarning: Inconsistent data detected for record 42749
+2025-01-25 17:53:55 ERROR [LocalCache] - CacheEvictionException: Cache pageCache could not remove stale entries
+2025-01-25 12:20:16 ERROR [Flyway] - MigrationFailedException: Upgrade script 47 could not be applied; migration aborted
+2025-01-25 13:39:10 ERROR [VpnService] - NetworkInterfaceNotFoundException: Cannot bind to interface eth0: interface does not exist
+2025-01-25 18:08:11 ERROR [YamlParser] - ConfigurationParseException: Malformed settings in config/export.yml
+2025-01-25 14:06:05 ERROR [AuthService] - InvalidCredentialsException: Credentials supplied by frank12 were rejected
+2025-01-25 22:10:18 WARNING [ArchiveWriter] - BackupIncompleteWarning: Nightly backup 80765 did not cover all files
+2025-01-25 08:47:35 ERROR [BillingCalculator] - ArithmeticException: / by zero in refreshToken at line 274
+2025-01-25 20:14:22 WARNING [ReconciliationJob] - DataInconsistencyWarning: Inconsistent data detected for record 48274
+2025-01-25 22:24:44 WARNING [StorageService] - LowDiskSpaceWarning: Volume /backup almost full
+2025-01-25 19:18:21 WARNING [MemoryManager] - MemoryLowWarning: Only 47% of memory still available
+2025-01-25 22:10:25 WARNING [ScheduledJob] - BackupIncompleteWarning: Nightly backup 55097 did not cover all files
+2025-01-25 16:22:35 ERROR [EnvLoader] - MissingConfigurationException: No value configured for cache.ttl
+2025-01-26 00:32:38 WARNING [TrafficShaper] - BandwidthThrottling: Throughput capped at 49 Mbps
+2025-01-25 10:49:15 ERROR [PaymentGateway] - SocketTimeoutException: No response from api-5.example.internal within 250 ms on socket read
+2025-01-25 16:22:19 ERROR [EnvLoader] - MissingConfigurationException: No value configured for queue.size
+2025-01-25 10:12:30 ERROR [EventBus] - EventPublishException: Could not deliver event 60806 to audit.events: broker unavailable
+2025-01-25 19:58:09 WARNING [CacheManager] - CacheEvictionWarning: 33 items evicted from userCache
+2025-01-25 08:35:57 ERROR [SessionManager] - NullPointerException: Attempted to read field 'status' of a null object
+2025-01-25 09:16:06 ERROR [StorageService] - AccessDeniedException: Access to /var/data/invoice/order_77.csv denied for user frank32
+2025-01-25 15:29:17 ERROR [AppBootstrap] - CacheInitializationException: Startup of cache layer pageCache failed
+2025-01-25 13:25:16 ERROR [SignupService] - DuplicateUserException: Signup rejected: account for carol57@example.com is already registered
+2025-01-25 17:28:30 ERROR [EmailService] - TemplateRenderingException: Rendering of reset_password.html aborted
+2025-01-25 12:04:38 ERROR [BackupService] - FileCorruptionException: File /var/log/user/audit_60.json is damaged: CRC mismatch
+2025-01-25 23:06:41 WARNING [JVM] - MemoryFragmentationWarning: Memory is highly fragmented (83%)
+2025-01-25 16:49:07 ERROR [DatabaseConnection] - DatabaseVersionMismatchException: Incompatible database engine version 3.0.18
+2025-01-25 20:27:15 WARNING [ResourceMonitor] - HighCPUUsageWarning: Processor load high (22%)
+2025-01-25 19:57:28 WARNING [LocalCache] - CacheEvictionWarning: 141 items evicted from tokenCache
+2025-01-25 21:06:58 WARNING [SystemMonitor] - MemoryLeakWarning: Retained memory keeps rising in worker-3
+2025-01-25 11:25:41 ERROR [SettingsService] - InvalidConfigurationException: Setting db.url='' is not allowed
+2025-01-25 22:26:03 WARNING [StorageService] - LowDiskSpaceWarning: Volume /var almost full
+2025-01-25 21:19:32 WARNING [CacheManager] - CacheMissWarning: Lookup of server.port missed pageCache
+2025-01-25 11:28:29 ERROR [SettingsService] - InvalidConfigurationException: Setting server.port='' is not allowed
+2025-01-25 17:56:14 ERROR [RedisClient] - CacheEvictionException: Cache sessionCache could not remove stale entries
+2025-01-25 12:06:03 ERROR [BackupService] - FileCorruptionException: File /var/data/invoice/export_33.json is damaged: CRC mismatch
+2025-01-25 20:12:35 WARNING [ReplicationService] - DataInconsistencyWarning: Inconsistent data detected for record 32211
+2025-01-25 18:37:34 ERROR [StorageService] - DataLossPotentialException: 190 records at risk of being lost
+2025-01-25 23:47:52 WARNING [Gateway] - TrafficImbalanceWarning: Traffic skewed toward node-20
+2025-01-25 23:47:18 WARNING [TrafficManager] - TrafficImbalanceWarning: Traffic skewed toward node-26
+2025-01-25 16:34:27 ERROR [AuthService] - SessionHijackingException: Session 70959 presented by unexpected client 10.20.204.24
+2025-01-25 15:54:15 ERROR [ApiGateway] - UnauthorizedAccessException: Access to admin endpoint /api/v2/reports blocked for frank90
+2025-01-25 19:43:51 WARNING [DataImporter] - ValidationWarning: Value for createdAt looks invalid and was ignored
+2025-01-25 16:21:37 ERROR [ConfigLoader] - MissingConfigurationException: No value configured for server.port
+2025-01-25 09:16:30 ERROR [FileSystem] - AccessDeniedException: Access to /var/data/report/user_21.log denied for user erin80
+2025-01-25 23:49:30 WARNING [LoadBalancer] - TrafficImbalanceWarning: Traffic skewed toward node-27
+2025-01-25 19:03:32 ERROR [EventBus] - EventHandlerException: Error in handler processing event CartAbandoned
+2025-01-25 10:38:40 ERROR [ImageProcessor] - OutOfMemoryError: Unable to allocate 2048 MB: heap exhausted
+2025-01-25 09:41:48 ERROR [ReportService] - SQLException: SQL state 42000: malformed query against orders
+2025-01-25 14:47:36 ERROR [EmailService] - SMTPAuthenticationException: Mail server auth-4.example.internal refused login for sender alice14@example.com
+2025-01-25 19:58:15 WARNING [LocalCache] - CacheEvictionWarning: 122 items evicted from tokenCache
+2025-01-25 20:11:24 WARNING [ReconciliationJob] - DataInconsistencyWarning: Inconsistent data detected for record 61172
+2025-01-25 11:00:12 ERROR [DiskWriter] - IOException: I/O error reading from /var/log/user/audit_76.log
+2025-01-25 17:26:16 ERROR [EmailService] - TemplateRenderingException: Rendering of welcome_email.html aborted
+2025-01-25 11:01:18 ERROR [FileSystem] - IOException: I/O error reading from /var/lib/metrics/user_40.csv
+2025-01-25 08:36:02 ERROR [SessionManager] - NullPointerException: Attempted to read field 'amount' of a null object
+2025-01-25 09:01:02 ERROR [InputParser] - ParseException: Failed to parse input near position 87: unexpected character
+2025-01-25 22:39:55 WARNING [ClusterManager] - CacheCoherenceWarning: Cache copies of server.port are out of sync
+2025-01-25 21:04:46 WARNING [JVM] - MemoryLeakWarning: Retained memory keeps rising in report-builder
+2025-01-25 21:19:46 WARNING [CDN] - CacheMissWarning: Lookup of server.port missed sessionCache
+2025-01-25 09:55:21 ERROR [RestClient] - HttpClientErrorException: Remote endpoint https://api.example.com/v2/orders/5008 returned HTTP 410
+2025-01-25 08:11:47 ERROR [ConfigLoader] - FileNotFoundException: Could not locate /var/log/audit/invoice_62.log: no such file or directory
+2025-01-25 09:29:07 ERROR [ThreadPool] - ThreadLimitExceededException: Thread count 107 hit the configured ceiling
+2025-01-25 08:35:36 ERROR [OrderService] - NullPointerException: Attempted to read field 'status' of a null object
+2025-01-25 18:22:42 ERROR [IdentitySync] - UserProvisioningException: New user dave34 was not provisioned
+2025-01-25 21:19:03 WARNING [CacheManager] - CacheMissWarning: Lookup of db.url missed tokenCache
+2025-01-25 14:04:12 ERROR [LoginService] - InvalidCredentialsException: Credentials supplied by erin57 were rejected
+2025-01-25 19:01:14 ERROR [EventBus] - EventHandlerException: Error in handler processing event InvoiceSent
+2025-01-25 17:26:58 ERROR [TemplateEngine] - TemplateRenderingException: Rendering of welcome_email.html aborted
+2025-01-25 16:33:25 ERROR [SecurityMonitor] - SessionHijackingException: Session 1808 presented by unexpected client 10.60.18.150
+2025-01-26 00:31:03 WARNING [TrafficShaper] - BandwidthThrottling: Throughput capped at 170 Mbps
+2025-01-25 17:02:26 ERROR [BackupService] - BackupEncryptionException: Backup /var/data/user/invoice_16.log could not be encrypted
+2025-01-25 16:49:48 ERROR [SchemaManager] - DatabaseVersionMismatchException: Incompatible database engine version 15.8.16
+2025-01-26 00:30:06 WARNING [CDN] - BandwidthThrottling: Throughput capped at 142 Mbps
+2025-01-25 23:48:48 WARNING [LoadBalancer] - TrafficImbalanceWarning: Traffic skewed toward node-7
+2025-01-25 19:45:41 WARNING [FormHandler] - ValidationWarning: Value for amount looks invalid and was ignored
+2025-01-25 23:32:54 WARNING [NetworkMonitor] - PacketLossWarning: Packets to auth-6.example.internal are being lost
+2025-01-25 17:27:28 ERROR [ReportRenderer] - TemplateRenderingException: Rendering of welcome_email.html aborted
+2025-01-25 14:33:41 ERROR [TransactionManager] - DeadlockException: Lock wait cycle detected between transactions 25837 and 87854
+2025-01-25 21:43:21 WARNING [SystemMonitor] - HighMemoryUsageWarning: RAM utilisation is high (89%)
+2025-01-25 21:33:05 WARNING [QueryMonitor] - SlowQueryWarning: Statement against payments ran longer than expected (250 ms)
+2025-01-25 22:41:29 WARNING [ClusterManager] - CacheCoherenceWarning: Cache copies of queue.size are out of sync
+2025-01-25 14:58:17 ERROR [RequestValidator] - InvalidRequestException: Bad request to /api/v2/carts: 'status' is malformed
+2025-01-25 21:44:38 WARNING [SystemMonitor] - HighMemoryUsageWarning: RAM utilisation is high (70%)
+2025-01-25 09:55:11 ERROR [WebhookSender] - HttpClientErrorException: Remote endpoint https://api.example.com/v1/carts/2149 returned HTTP 404
+2025-01-25 17:40:54 ERROR [UploadService] - VirusScanException: File audit_476.exe flagged as infected
+2025-01-25 16:50:09 ERROR [SchemaManager] - DatabaseVersionMismatchException: Incompatible database engine version 5.6.9
+2025-01-25 13:02:03 ERROR [RpcServer] - MessageDeserializationException: Could not decode payload of message 76442
+2025-01-25 08:25:01 ERROR [DatabaseQuery] - SQLTimeoutException: Statement timed out waiting for the database after 10s
+2025-01-25 10:38:12 ERROR [BatchJob] - OutOfMemoryError: Unable to allocate 128 MB: heap exhausted
+2025-01-25 23:22:07 WARNING [StorageService] - BackupStorageWarning: Space for backups on /var is limited
+2025-01-25 10:23:56 ERROR [Linker] - UndefinedReferenceException: Linking failed: symbol 'encryptData' referenced but not defined
+2025-01-25 21:44:03 WARNING [SystemMonitor] - HighMemoryUsageWarning: RAM utilisation is high (77%)
+2025-01-25 19:04:00 ERROR [WebhookHandler] - EventHandlerException: Error in handler processing event CartAbandoned
+2025-01-25 21:56:45 WARNING [ApiGateway] - RateLimitWarning: Client 97370 is close to its request quota
+2025-01-25 20:39:08 WARNING [SessionManager] - SessionExpirationWarning: Session 90817 will time out soon
+2025-01-25 20:53:00 WARNING [LoadBalancer] - ServerDownWarning: Lost contact with server auth-4.example.internal
+2025-01-25 17:02:09 ERROR [BackupService] - BackupEncryptionException: Backup /var/data/audit/export_76.bak could not be encrypted
+2025-01-25 14:06:44 ERROR [LoginService] - InvalidCredentialsException: Credentials supplied by frank75 were rejected
+2025-01-25 23:33:46 WARNING [NetworkMonitor] - PacketLossWarning: Packets to auth-16.example.internal are being lost
+2025-01-25 17:00:04 ERROR [ArchiveWriter] - BackupEncryptionException: Backup /var/lib/export/invoice_5.csv could not be encrypted
+2025-01-25 12:47:30 ERROR [DocumentImporter] - UnsupportedFormatException: Format .raw is not supported by this importer
+2025-01-25 20:12:57 WARNING [ReconciliationJob] - DataInconsistencyWarning: Inconsistent data detected for record 51055
+2025-01-25 16:34:58 ERROR [AuthService] - SessionHijackingException: Session 96083 presented by unexpected client 10.43.71.65
+2025-01-25 10:49:00 ERROR [PaymentGateway] - SocketTimeoutException: No response from db-19.example.internal within 30000 ms on socket read
+2025-01-25 18:23:52 ERROR [IdentitySync] - UserProvisioningException: New user carol16 was not provisioned
+2025-01-25 21:44:35 WARNING [SystemMonitor] - HighMemoryUsageWarning: RAM utilisation is high (53%)
+2025-01-25 18:36:16 ERROR [StorageService] - DataLossPotentialException: 440 records at risk of being lost
+2025-01-25 15:28:50 ERROR [RedisClient] - CacheInitializationException: Startup of cache layer productCache failed
+2025-01-25 13:53:53 ERROR [ConfigSync] - ConfigurationVersionMismatchException: Expected config format 12.2.1 but found 11.7.16
+2025-01-25 18:51:09 ERROR [RestClient] - ApiVersionMismatchException: Server rejected request: unsupported api version 12.7.7
+2025-01-25 12:45:51 ERROR [DocumentImporter] - UnsupportedFormatException: Format .xcf is not supported by this importer
+2025-01-25 22:11:10 WARNING [BackupService] - BackupIncompleteWarning: Nightly backup 51051 did not cover all files
+2025-01-25 11:39:08 ERROR [PaymentGateway] - ApiAuthenticationException: Authentication with remote API web-18.example.internal failed: key kms-key-779 expired or revoked
+2025-01-25 20:51:09 WARNING [HealthChecker] - ServerDownWarning: Lost contact with server cache-17.example.internal
+2025-01-25 11:15:20 ERROR [OrderService] - TransactionRollbackException: Rolled back transaction 35721 after commit failure
+2025-01-25 21:32:26 WARNING [OrderRepository] - SlowQueryWarning: Statement against users ran longer than expected (800 ms)
+2025-01-25 08:46:44 ERROR [StatsAggregator] - ArithmeticException: / by zero in createUser at line 35
+2025-01-25 17:40:03 ERROR [UploadService] - VirusScanException: File metrics_71.png flagged as infected
+2025-01-25 08:35:40 ERROR [UserAuthenticator] - NullPointerException: Attempted to read field 'currency' of a null object
+2025-01-25 15:00:14 ERROR [APIHandler] - InvalidRequestException: Bad request to /api/v3/metricss: 'email' is malformed
+2025-01-25 23:34:56 WARNING [VoipService] - PacketLossWarning: Packets to web-10.example.internal are being lost
+2025-01-25 21:30:58 WARNING [QueryMonitor] - SlowQueryWarning: Statement against sessions ran longer than expected (800 ms)
+2025-01-25 17:27:41 ERROR [TemplateEngine] - TemplateRenderingException: Rendering of reset_password.html aborted
+2025-01-25 12:33:39 ERROR [TLSHandler] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-05-21)
+2025-01-25 22:27:14 WARNING [DiskMonitor] - LowDiskSpaceWarning: Volume /var almost full
+2025-01-25 23:34:32 WARNING [VoipService] - PacketLossWarning: Packets to api-10.example.internal are being lost
+2025-01-25 21:07:05 WARNING [MemoryProfiler] - MemoryLeakWarning: Retained memory keeps rising in indexer
+2025-01-25 11:12:34 ERROR [TransactionManager] - TransactionRollbackException: Rolled back transaction 18241 after commit failure
+2025-01-26 00:04:12 WARNING [Allocator] - LargeObjectAllocationWarning: Very large object (64 MB) created by thumbnailer
+2025-01-25 21:06:53 WARNING [SystemMonitor] - MemoryLeakWarning: Retained memory keeps rising in indexer
+2025-01-25 17:15:10 ERROR [AuthService] - AccountLockedException: User bob81 cannot sign in until the account is unlocked
+2025-01-25 19:43:12 WARNING [DataImporter] - ValidationWarning: Value for status looks invalid and was ignored
+2025-01-25 19:31:44 WARNING [HttpClient] - ConnectionResetWarning: Socket to auth-12.example.internal was reset
+2025-01-25 19:03:04 ERROR [EventDispatcher] - EventHandlerException: Error in handler processing event CartAbandoned
+2025-01-25 21:29:50 WARNING [OrderRepository] - SlowQueryWarning: Statement against invoices ran longer than expected (250 ms)
+2025-01-25 23:07:56 WARNING [Allocator] - MemoryFragmentationWarning: Memory is highly fragmented (13%)
+2025-01-25 15:42:19 ERROR [Liquibase] - SchemaMigrationException: Schema change for orders could not be applied
+2025-01-25 08:23:36 ERROR [DatabaseConnection] - SQLTimeoutException: Statement timed out waiting for the database after 5s
+2025-01-25 16:47:34 ERROR [SchemaManager] - DatabaseVersionMismatchException: Incompatible database engine version 10.1.6
+2025-01-25 14:33:04 ERROR [DatabaseQuery] - DeadlockException: Lock wait cycle detected between transactions 37678 and 86345
+2025-01-25 09:42:06 ERROR [DataAccess] - SQLException: SQL state 42000: malformed query against audit_log
+2025-01-25 15:27:54 ERROR [RedisClient] - CacheInitializationException: Startup of cache layer pageCache failed
+2025-01-25 12:19:12 ERROR [Flyway] - MigrationFailedException: Upgrade script 8 could not be applied; migration aborted
+2025-01-25 08:10:26 ERROR [ReportExporter] - FileNotFoundException: Could not locate /var/lib/export/report_59.log: no such file or directory
+2025-01-25 15:12:23 ERROR [AccountService] - ProfileUpdateException: Profile of erin26 was not updated
+2025-01-25 21:30:50 WARNING [DatabaseQuery] - SlowQueryWarning: Statement against products ran longer than expected (60000 ms)
+2025-01-25 18:50:16 ERROR [Gateway] - ApiVersionMismatchException: Server rejected request: unsupported api version 14.5.0
+2025-01-25 22:42:03 WARNING [ClusterManager] - CacheCoherenceWarning: Cache copies of db.url are out of sync
+2025-01-25 08:48:02 ERROR [BillingCalculator] - ArithmeticException: / by zero in createUser at line 129
+2025-01-25 12:34:02 ERROR [HttpsClient] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-05-26)
+2025-01-25 18:51:26 ERROR [RestClient] - ApiVersionMismatchException: Server rejected request: unsupported api version 12.5.10
+2025-01-25 20:53:23 WARNING [LoadBalancer] - ServerDownWarning: Lost contact with server mail-17.example.internal
+2025-01-25 18:35:47 ERROR [WriteAheadLog] - DataLossPotentialException: 97 records at risk of being lost
+2025-01-25 21:17:36 WARNING [CDN] - CacheMissWarning: Lookup of auth.issuer missed sessionCache
+2025-01-25 21:19:54 WARNING [CacheManager] - CacheMissWarning: Lookup of queue.size missed productCache
+2025-01-25 23:49:17 WARNING [TrafficManager] - TrafficImbalanceWarning: Traffic skewed toward node-17
+2025-01-25 11:38:48 ERROR [APIClient] - ApiAuthenticationException: Authentication with remote API api-3.example.internal failed: key kms-key-542 expired or revoked
+2025-01-25 23:21:54 WARNING [ArchiveWriter] - BackupStorageWarning: Space for backups on /mnt/data is limited
+2025-01-25 09:01:08 ERROR [DateParser] - ParseException: Failed to parse input near position 51: unexpected character
+2025-01-25 09:56:38 ERROR [RestClient] - HttpClientErrorException: Remote endpoint https://api.example.com/v1/sessions/2629 returned HTTP 400
+2025-01-25 15:00:49 ERROR [RequestValidator] - InvalidRequestException: Bad request to /api/v1/exports: 'amount' is malformed
+2025-01-25 18:34:55 ERROR [WriteAheadLog] - DataLossPotentialException: 192 records at risk of being lost
+2025-01-25 14:32:53 ERROR [TransactionManager] - DeadlockException: Lock wait cycle detected between transactions 54042 and 88046
+2025-01-25 18:09:55 ERROR [ConfigLoader] - ConfigurationParseException: Malformed settings in config/metrics.yml
+2025-01-25 22:54:48 WARNING [ClusterManager] - UnhealthyNodeWarning: node-28 is degraded
+2025-01-25 10:24:59 ERROR [Compiler] - UndefinedReferenceException: Linking failed: symbol 'parseJSON' referenced but not defined
+2025-01-26 00:17:31 WARNING [APIHandler] - DeprecatedEndpointWarning: /api/v1/sessions is scheduled for removal
+2025-01-25 21:43:52 WARNING [NodeAgent] - HighMemoryUsageWarning: RAM utilisation is high (81%)
+2025-01-25 18:09:34 ERROR [SettingsService] - ConfigurationParseException: Malformed settings in config/user.yaml
+2025-01-25 19:16:31 WARNING [JVM] - MemoryLowWarning: Only 86% of memory still available
+2025-01-25 22:25:56 WARNING [SystemMonitor] - LowDiskSpaceWarning: Volume /var almost full
+2025-01-25 14:04:21 ERROR [AuthService] - InvalidCredentialsException: Credentials supplied by frank76 were rejected
+2025-01-25 19:57:03 WARNING [CacheManager] - CacheEvictionWarning: 444 items evicted from tokenCache
+2025-01-25 19:17:27 WARNING [SystemMonitor] - MemoryLowWarning: Only 37% of memory still available
+2025-01-25 08:11:19 ERROR [FileProcessor] - FileNotFoundException: Could not locate /var/lib/audit/audit_77.csv: no such file or directory
+2025-01-25 13:51:48 ERROR [ClusterManager] - ConfigurationVersionMismatchException: Expected config format 6.6.0 but found 14.8.3
+2025-01-25 18:50:29 ERROR [RestClient] - ApiVersionMismatchException: Server rejected request: unsupported api version 11.2.13
+2025-01-25 14:35:21 ERROR [LockManager] - DeadlockException: Lock wait cycle detected between transactions 75267 and 23230
+2025-01-25 08:59:52 ERROR [DateParser] - ParseException: Failed to parse input near position 232: unexpected character
+2025-01-25 21:19:20 WARNING [LocalCache] - CacheMissWarning: Lookup of smtp.host missed userCache
+2025-01-25 17:00:59 ERROR [BackupService] - BackupEncryptionException: Backup /var/lib/order/invoice_17.dat could not be encrypted
+2025-01-25 14:32:58 ERROR [TransactionManager] - DeadlockException: Lock wait cycle detected between transactions 6743 and 76339
+2025-01-25 11:14:08 ERROR [OrderService] - TransactionRollbackException: Rolled back transaction 96577 after commit failure
+2025-01-25 12:05:14 ERROR [BackupService] - FileCorruptionException: File /var/log/session/export_66.dat is damaged: CRC mismatch
+2025-01-25 20:26:20 WARNING [ResourceMonitor] - HighCPUUsageWarning: Processor load high (30%)
+2025-01-25 23:20:44 WARNING [ArchiveWriter] - BackupStorageWarning: Space for backups on /var is limited
+2025-01-26 00:15:15 WARNING [APIHandler] - DeprecatedEndpointWarning: /api/v3/orders is scheduled for removal
+2025-01-25 20:50:53 WARNING [ClusterManager] - ServerDownWarning: Lost contact with server auth-18.example.internal
+2025-01-25 13:36:18 ERROR [NetConfig] - NetworkInterfaceNotFoundException: Cannot bind to interface eth1: interface does not exist
+2025-01-25 14:46:06 ERROR [NotificationService] - SMTPAuthenticationException: Mail server mail-8.example.internal refused login for sender bob47@example.com
+2025-01-25 18:21:43 ERROR [IdentitySync] - UserProvisioningException: New user carol8 was not provisioned
+2025-01-25 14:18:50 ERROR [FileProcessor] - FileSizeLimitExceededException: File cart_411.png too large (128 MB)
+2025-01-25 18:34:35 ERROR [ReplicationService] - DataLossPotentialException: 284 records at risk of being lost
+2025-01-25 14:34:53 ERROR [DatabaseQuery] - DeadlockException: Lock wait cycle detected between transactions 88620 and 74314
+2025-01-25 21:18:15 WARNING [CDN] - CacheMissWarning: Lookup of cache.ttl missed productCache
+2025-01-25 12:04:11 ERROR [ArchiveReader] - FileCorruptionException: File /var/data/cart/invoice_86.csv is damaged: CRC mismatch
+2025-01-25 23:22:22 WARNING [BackupService] - BackupStorageWarning: Space for backups on /backup is limited
+2025-01-25 11:02:25 ERROR [LogRotator] - IOException: I/O error reading from /var/data/session/user_55.log
+2025-01-25 12:35:07 ERROR [TLSHandler] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-03-27)
+2025-01-25 14:46:16 ERROR [EmailService] - SMTPAuthenticationException: Mail server auth-7.example.internal refused login for sender carol80@example.com
+2025-01-25 22:39:29 WARNING [DistributedCache] - CacheCoherenceWarning: Cache copies of queue.size are out of sync
+2025-01-25 10:24:43 ERROR [Linker] - UndefinedReferenceException: Linking failed: symbol 'loadConfig' referenced but not defined
+2025-01-25 19:44:26 WARNING [RequestValidator] - ValidationWarning: Value for email looks invalid and was ignored
+2025-01-25 13:37:18 ERROR [NetworkManager] - NetworkInterfaceNotFoundException: Cannot bind to interface ens3: interface does not exist
+2025-01-25 09:28:30 ERROR [ThreadPool] - ThreadLimitExceededException: Thread count 163 hit the configured ceiling
+2025-01-25 10:51:17 ERROR [PaymentGateway] - SocketTimeoutException: No response from web-11.example.internal within 5000 ms on socket read
+2025-01-25 12:06:24 ERROR [BackupService] - FileCorruptionException: File /var/data/report/report_64.bak is damaged: CRC mismatch
+2025-01-25 20:14:04 WARNING [DataSync] - DataInconsistencyWarning: Inconsistent data detected for record 43326
+2025-01-25 23:06:43 WARNING [MemoryManager] - MemoryFragmentationWarning: Memory is highly fragmented (49%)
+2025-01-25 22:53:57 WARNING [HealthChecker] - UnhealthyNodeWarning: node-27 is degraded
+2025-01-25 08:48:19 ERROR [MathOperations] - ArithmeticException: / by zero in processPayment at line 79
+2025-01-25 19:16:36 WARNING [JVM] - MemoryLowWarning: Only 70% of memory still available
+2025-01-25 17:14:02 ERROR [LoginService] - AccountLockedException: User frank12 cannot sign in until the account is unlocked
+2025-01-25 22:53:51 WARNING [HealthChecker] - UnhealthyNodeWarning: node-2 is degraded
+2025-01-25 23:08:42 WARNING [Allocator] - MemoryFragmentationWarning: Memory is highly fragmented (39%)
+2025-01-25 18:50:56 ERROR [Gateway] - ApiVersionMismatchException: Server rejected request: unsupported api version 6.2.6
+2025-01-25 11:12:55 ERROR [LedgerService] - TransactionRollbackException: Rolled back transaction 61251 after commit failure
+2025-01-25 12:49:05 ERROR [MediaConverter] - UnsupportedFormatException: Format .avif is not supported by this importer
+2025-01-25 10:11:35 ERROR [EventBus] - EventPublishException: Could not deliver event 49919 to audit.events: broker unavailable
+2025-01-25 14:20:31 ERROR [AttachmentHandler] - FileSizeLimitExceededException: File cart_689.zip too large (256 MB)
+2025-01-25 09:40:55 ERROR [DatabaseQuery] - SQLException: SQL state 42000: malformed query against products
+2025-01-25 17:25:27 ERROR [EmailService] - TemplateRenderingException: Rendering of weekly_report.md aborted
+2025-01-25 21:05:37 WARNING [MemoryProfiler] - MemoryLeakWarning: Retained memory keeps rising in report-builder
+2025-01-25 16:32:18 ERROR [AuthService] - SessionHijackingException: Session 8416 presented by unexpected client 10.111.110.126
+2025-01-25 14:06:33 ERROR [AuthService] - InvalidCredentialsException: Credentials supplied by dave67 were rejected
+2025-01-25 19:17:06 WARNING [SystemMonitor] - MemoryLowWarning: Only 9% of memory still available
+2025-01-25 17:57:17 ERROR [LocalCache] - CacheEvictionException: Cache sessionCache could not remove stale entries
+2025-01-25 17:40:43 ERROR [AttachmentHandler] - VirusScanException: File export_550.docx flagged as infected
+2025-01-25 10:26:11 ERROR [Compiler] - UndefinedReferenceException: Linking failed: symbol 'refreshToken' referenced but not defined
+2025-01-25 23:34:44 WARNING [NetworkMonitor] - PacketLossWarning: Packets to db-17.example.internal are being lost
+2025-01-25 20:51:33 WARNING [ClusterManager] - ServerDownWarning: Lost contact with server api-9.example.internal
+2025-01-25 15:27:22 ERROR [RedisClient] - CacheInitializationException: Startup of cache layer tokenCache failed
+2025-01-25 14:58:10 ERROR [APIHandler] - InvalidRequestException: Bad request to /api/v2/sessions: 'address' is malformed
+2025-01-25 18:49:38 ERROR [APIClient] - ApiVersionMismatchException: Server rejected request: unsupported api version 4.0.6
+2025-01-25 09:15:38 ERROR [StorageService] - AccessDeniedException: Access to /var/data/payment/export_74.log denied for user carol36
+2025-01-25 10:48:49 ERROR [PaymentGateway] - SocketTimeoutException: No response from auth-8.example.internal within 30000 ms on socket read
+2025-01-25 22:12:22 WARNING [ArchiveWriter] - BackupIncompleteWarning: Nightly backup 37709 did not cover all files
+2025-01-25 21:56:19 WARNING [RateLimiter] - RateLimitWarning: Client 64782 is close to its request quota
+2025-01-25 20:13:00 WARNING [ReconciliationJob] - DataInconsistencyWarning: Inconsistent data detected for record 12328
+2025-01-25 10:50:04 ERROR [PaymentGateway] - SocketTimeoutException: No response from db-20.example.internal within 800 ms on socket read
+2025-01-25 08:46:31 ERROR [BillingCalculator] - ArithmeticException: / by zero in flushQueue at line 161
+2025-01-25 19:58:24 WARNING [LocalCache] - CacheEvictionWarning: 284 items evicted from tokenCache
+2025-01-26 00:17:18 WARNING [APIHandler] - DeprecatedEndpointWarning: /api/v2/reports is scheduled for removal
+2025-01-25 18:21:07 ERROR [UserManager] - UserProvisioningException: New user bob15 was not provisioned
+2025-01-25 16:32:48 ERROR [SessionManager] - SessionHijackingException: Session 99705 presented by unexpected client 10.145.124.99
+2025-01-25 17:14:18 ERROR [LoginService] - AccountLockedException: User erin17 cannot sign in until the account is unlocked
+2025-01-25 12:48:11 ERROR [ImageProcessor] - UnsupportedFormatException: Format .xcf is not supported by this importer
+2025-01-25 09:57:13 ERROR [APIHandler] - HttpClientErrorException: Remote endpoint https://api.example.com/v1/exports/4989 returned HTTP 400
+2025-01-25 22:42:51 WARNING [CacheManager] - CacheCoherenceWarning: Cache copies of log.level are out of sync
+2025-01-25 15:26:59 ERROR [CacheManager] - CacheInitializationException: Startup of cache layer sessionCache failed
+2025-01-26 00:30:53 WARNING [TrafficShaper] - BandwidthThrottling: Throughput capped at 179 Mbps
+2025-01-25 11:12:32 ERROR [LedgerService] - TransactionRollbackException: Rolled back transaction 18553 after commit failure
+2025-01-25 14:47:19 ERROR [EmailService] - SMTPAuthenticationException: Mail server mail-3.example.internal refused login for sender bob88@example.com
+2025-01-25 13:13:25 ERROR [HikariPool] - ConnectionPoolExhaustedException: All 450 pooled connections are in use
+2025-01-26 00:30:03 WARNING [TrafficShaper] - BandwidthThrottling: Throughput capped at 102 Mbps
+2025-01-25 13:38:02 ERROR [VpnService] - NetworkInterfaceNotFoundException: Cannot bind to interface bond0: interface does not exist
+2025-01-25 08:59:06 ERROR [DateParser] - ParseException: Failed to parse input near position 394: unexpected character
+2025-01-25 09:00:31 ERROR [InputParser] - ParseException: Failed to parse input near position 489: unexpected character
+2025-01-25 15:14:17 ERROR [AccountService] - ProfileUpdateException: Profile of carol17 was not updated
+2025-01-25 11:39:50 ERROR [PaymentGateway] - ApiAuthenticationException: Authentication with remote API mail-16.example.internal failed: key kms-key-196 expired or revoked
+2025-01-25 21:58:42 WARNING [ApiGateway] - RateLimitWarning: Client 11127 is close to its request quota
+2025-01-25 15:40:30 ERROR [Liquibase] - SchemaMigrationException: Schema change for payments could not be applied
+2025-01-25 15:41:29 ERROR [DatabaseMigration] - SchemaMigrationException: Schema change for users could not be applied
+2025-01-25 15:26:40 ERROR [AppBootstrap] - CacheInitializationException: Startup of cache layer userCache failed
+2025-01-25 15:54:38 ERROR [AdminController] - UnauthorizedAccessException: Access to admin endpoint /api/v3/metricss blocked for dave77
+2025-01-25 16:10:26 ERROR [QuotaManager] - FileSystemQuotaExceededException: Storage limit for alice22 on /dev/nvme0n1p2 is used up
+2025-01-25 19:31:19 WARNING [SocketServer] - ConnectionResetWarning: Socket to web-15.example.internal was reset
+2025-01-25 23:48:28 WARNING [LoadBalancer] - TrafficImbalanceWarning: Traffic skewed toward node-28
+2025-01-25 09:42:05 ERROR [ReportService] - SQLException: SQL state 42000: malformed query against products
+2025-01-25 18:37:16 ERROR [StorageService] - DataLossPotentialException: 331 records at risk of being lost
+2025-01-25 18:22:16 ERROR [IdentitySync] - UserProvisioningException: New user frank25 was not provisioned
+2025-01-25 13:24:50 ERROR [SignupService] - DuplicateUserException: Signup rejected: account for bob5@example.com is already registered
+2025-01-25 09:15:42 ERROR [SecurityManager] - AccessDeniedException: Access to /var/log/report/invoice_54.json denied for user erin90
+2025-01-25 21:05:58 WARNING [SystemMonitor] - MemoryLeakWarning: Retained memory keeps rising in thumbnailer
+2025-01-25 08:59:29 ERROR [DateParser] - ParseException: Failed to parse input near position 419: unexpected character
+2025-01-25 22:26:06 WARNING [SystemMonitor] - LowDiskSpaceWarning: Volume /mnt/data almost full
+2025-01-25 08:25:40 ERROR [OrderRepository] - SQLTimeoutException: Statement timed out waiting for the database after 10s
+2025-01-25 21:43:09 WARNING [ResourceMonitor] - HighMemoryUsageWarning: RAM utilisation is high (93%)
+2025-01-25 19:57:57 WARNING [RedisClient] - CacheEvictionWarning: 352 items evicted from productCache
+2025-01-25 11:26:03 ERROR [AppBootstrap] - InvalidConfigurationException: Setting cache.ttl='' is not allowed
+2025-01-25 21:32:30 WARNING [QueryMonitor] - SlowQueryWarning: Statement against audit_log ran longer than expected (30000 ms)
+2025-01-25 13:12:59 ERROR [RedisClient] - ConnectionPoolExhaustedException: All 316 pooled connections are in use
+2025-01-25 13:00:03 ERROR [MessageConsumer] - MessageDeserializationException: Could not decode payload of message 76892
+2025-01-25 21:42:42 WARNING [ResourceMonitor] - HighMemoryUsageWarning: RAM utilisation is high (34%)
+2025-01-25 21:32:25 WARNING [OrderRepository] - SlowQueryWarning: Statement against orders ran longer than expected (1500 ms)
+2025-01-25 09:00:07 ERROR [ConfigParser] - ParseException: Failed to parse input near position 453: unexpected character
+2025-01-25 11:52:49 ERROR [Executor] - RejectedExecutionException: Cannot submit job 94657: work queue capacity 408 reached
+2025-01-25 19:59:26 WARNING [LocalCache] - CacheEvictionWarning: 58 items evicted from sessionCache
+2025-01-25 09:15:53 ERROR [StorageService] - AccessDeniedException: Access to /var/data/user/metrics_48.dat denied for user frank19
+2025-01-25 19:18:39 WARNING [JVM] - MemoryLowWarning: Only 30% of memory still available
+2025-01-25 14:05:36 ERROR [LoginService] - InvalidCredentialsException: Credentials supplied by carol2 were rejected
+2025-01-25 13:24:46 ERROR [AccountService] - DuplicateUserException: Signup rejected: account for dave37@example.com is already registered
+2025-01-25 11:52:37 ERROR [Executor] - RejectedExecutionException: Cannot submit job 88553: work queue capacity 157 reached
+2025-01-25 08:35:27 ERROR [SessionManager] - NullPointerException: Attempted to read field 'createdAt' of a null object
+2025-01-25 09:29:58 ERROR [WorkerManager] - ThreadLimitExceededException: Thread count 405 hit the configured ceiling
+2025-01-25 23:32:28 WARNING [NetworkManager] - PacketLossWarning: Packets to api-7.example.internal are being lost
+2025-01-25 11:42:06 ERROR [APIClient] - ApiAuthenticationException: Authentication with remote API auth-18.example.internal failed: key kms-key-101 expired or revoked
+2025-01-25 15:14:00 ERROR [UserManager] - ProfileUpdateException: Profile of carol48 was not updated
+2025-01-25 16:10:43 ERROR [QuotaManager] - FileSystemQuotaExceededException: Storage limit for erin37 on /var is used up
+2025-01-26 00:29:37 WARNING [NetworkManager] - BandwidthThrottling: Throughput capped at 37 Mbps
+2025-01-25 14:58:51 ERROR [Gateway] - InvalidRequestException: Bad request to /api/v3/exports: 'createdAt' is malformed
+2025-01-25 13:00:06 ERROR [MessageConsumer] - MessageDeserializationException: Could not decode payload of message 53300
+2025-01-25 19:43:15 WARNING [RequestValidator] - ValidationWarning: Value for amount looks invalid and was ignored
+2025-01-25 16:32:56 ERROR [SessionManager] - SessionHijackingException: Session 26548 presented by unexpected client 10.90.225.226
+2025-01-25 22:55:37 WARNING [NodeAgent] - UnhealthyNodeWarning: node-12 is degraded
+2025-01-25 13:01:18 ERROR [KafkaConsumer] - MessageDeserializationException: Could not decode payload of message 18222
+2025-01-25 11:27:07 ERROR [ConfigLoader] - InvalidConfigurationException: Setting smtp.host='' is not allowed
+2025-01-25 15:52:44 ERROR [AdminController] - UnauthorizedAccessException: Access to admin endpoint /api/v2/reports blocked for erin99
+2025-01-25 13:11:02 ERROR [DatabaseConnection] - ConnectionPoolExhaustedException: All 411 pooled connections are in use
+2025-01-25 13:00:35 ERROR [RpcServer] - MessageDeserializationException: Could not decode payload of message 2663
+2025-01-25 18:50:10 ERROR [APIClient] - ApiVersionMismatchException: Server rejected request: unsupported api version 14.6.3
+2025-01-25 18:07:26 ERROR [SettingsService] - ConfigurationParseException: Malformed settings in config/session.yml
+2025-01-25 09:00:57 ERROR [DateParser] - ParseException: Failed to parse input near position 454: unexpected character
+2025-01-25 18:09:19 ERROR [YamlParser] - ConfigurationParseException: Malformed settings in config/export.yaml
+2025-01-25 22:10:04 WARNING [ArchiveWriter] - BackupIncompleteWarning: Nightly backup 62421 did not cover all files
+2025-01-25 09:42:00 ERROR [DatabaseQuery] - SQLException: SQL state 42000: malformed query against sessions
+2025-01-25 12:34:14 ERROR [TLSHandler] - CertificateExpiredException: TLS handshake failed: server certificate is no longer valid (expired 2025-06-17)
+2025-01-25 16:33:53 ERROR [SecurityMonitor] - SessionHijackingException: Session 3137 presented by unexpected client 10.93.71.117
+2025-01-25 19:43:14 WARNING [DataImporter] - ValidationWarning: Value for amount looks invalid and was ignored
+2025-01-25 15:14:49 ERROR [UserManager] - ProfileUpdateException: Profile of dave34 was not updated
+2025-01-25 18:23:27 ERROR [ProvisioningService] - UserProvisioningException: New user erin93 was not provisioned
+2025-01-25 21:45:12 WARNING [ResourceMonitor] - HighMemoryUsageWarning: RAM utilisation is high (78%)
+2025-01-25 13:36:50 ERROR [NetConfig] - NetworkInterfaceNotFoundException: Cannot bind to interface eth0: interface does not exist
+2025-01-25 08:35:19 ERROR [OrderService] - NullPointerException: Attempted to read field 'amount' of a null object
+2025-01-25 09:55:57 ERROR [RestClient] - HttpClientErrorException: Remote endpoint https://api.example.com/v2/metricss/3072 returned HTTP 400
+2025-01-25 22:40:16 WARNING [CacheManager] - CacheCoherenceWarning: Cache copies of cache.ttl are out of sync
+2025-01-25 11:51:36 ERROR [JobQueue] - RejectedExecutionException: Cannot submit job 73905: work queue capacity 276 reached
+2025-01-25 21:55:55 WARNING [RateLimiter] - RateLimitWarning: Client 65712 is close to its request quota
+2025-01-25 20:11:52 WARNING [ReplicationService] - DataInconsistencyWarning: Inconsistent data detected for record 68641
+2025-01-25 21:04:12 WARNING [SystemMonitor] - MemoryLeakWarning: Retained memory keeps rising in report-builder
+2025-01-25 09:42:49 ERROR [DatabaseQuery] - SQLException: SQL state 42000: malformed query against orders
+2025-01-25 14:20:59 ERROR [FileProcessor] - FileSizeLimitExceededException: File metrics_828.exe too large (256 MB)
+2025-01-25 18:21:01 ERROR [UserManager] - UserProvisioningException: New user bob7 was not provisioned
+2025-01-25 23:07:38 WARNING [JVM] - MemoryFragmentationWarning: Memory is highly fragmented (20%)
